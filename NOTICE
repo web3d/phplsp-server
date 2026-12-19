@@ -6,9 +6,15 @@ Third-party components and their notices:
 1. smacker/go-tree-sitter (MIT) - https://github.com/smacker/go-tree-sitter
 2. tree-sitter runtime and the PHP grammar (BSD-2-Clause / MIT upstream) -
    https://github.com/tree-sitter/tree-sitter-php
-3. internal/semantic/data/phpsigfiles.zip - bundled PHP function/class signature
-   stubs. PROVENANCE AND LICENSE MUST BE CONFIRMED BEFORE REDISTRIBUTION;
-   see docs/public-release-checklist.md (open item).
+3. internal/semantic/data/phpsigfiles.zip  (version 1.8)
+   License: CC-BY-3.0  (Creative Commons Attribution 3.0 Unported)
+   Origin : built from the PHP Manual, (c) 1997-2025 PHP Documentation Group,
+            http://www.php.net/docs.php
+   Note   : bundled by NetBeans' PHP editor; NetBeans is the packager, not the
+            copyright holder of the content. The archive carries its own
+            META-INF/phpsigfiles-1.8-license.txt and ...-notice.txt, which must
+            be redistributed intact - they are inside the shipped zip.
+            Our code reads it as data only; no derivative of MIT code is created.
 
 The public release excludes the evaluation goldens and per-round result archives
 (testdata/agent/golden*, testdata/agent/results, testdata/corpus originals) because

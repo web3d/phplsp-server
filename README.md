@@ -191,6 +191,15 @@ docs/                   每个切片的 spec（先有 spec 再有代码）、宪
 
 ## 许可证
 
-待定。公开前需要决定，并注意两处第三方许可义务：
-`smacker/go-tree-sitter`（MIT）与其内置的 `tree-sitter-php` 语法（BSD 系列）需保留版权声明；
-`docs/` 中的分析引用了 NetBeans / phpserver 的行为作为对照基准，公开文本需去掉私有路径与内部标识。
+代码采用 **MIT**（见 `LICENSE`），第三方义务记录在 `NOTICE`：
+
+| 组件 | 许可 |
+|---|---|
+| 本项目 Go 代码 | MIT |
+| `smacker/go-tree-sitter` | MIT |
+| tree-sitter 运行时与 PHP 语法 | BSD-2-Clause / MIT（上游自述） |
+| `internal/semantic/data/phpsigfiles.zip`（v1.8） | **CC-BY-3.0** — 由 PHP 手册生成，版权归 PHP Documentation Group；zip 内含 `META-INF/phpsigfiles-1.8-{license,notice}.txt`，须随发行版原样保留 |
+
+`docs/` 里的行为对照对象是 NetBeans 的 PHP 语言服务器（内部 parity 基线，**不随本仓库分发**）；
+公开版本中的语料名、绝对路径、私有目录结构与内部工单号均已做同构替换，
+处理过程与复核命令见 `docs/public-release-checklist.md`。
