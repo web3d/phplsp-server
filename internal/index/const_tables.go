@@ -3,7 +3,7 @@ package index
 import (
 	"strings"
 
-	"github.com/web3d/phpls-go/internal/parser"
+	"github.com/web3d/phplsp-server/internal/parser"
 )
 
 // —— P6 框架规则层第一片：禅道式"表名常量"的查询期还原（纯函数，不 bump IDXVersion）。

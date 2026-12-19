@@ -3,7 +3,7 @@ package index
 import (
 	"testing"
 
-	"github.com/web3d/phpls-go/internal/parser"
+	"github.com/web3d/phplsp-server/internal/parser"
 )
 
 func mustIdx(t *testing.T, uri, src string) *FileIndex {

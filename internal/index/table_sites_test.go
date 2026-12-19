@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/web3d/phpls-go/internal/parser"
+	"github.com/web3d/phplsp-server/internal/parser"
 )
 
 // TestTableSiteScanShapes 是 spec-table-usage-sites §5.3 第一条：文法边界的主防线。

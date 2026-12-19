@@ -4,7 +4,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/web3d/phpls-go/internal/index"
+	"github.com/web3d/phplsp-server/internal/index"
 )
 
 // 本文件实现 docs/spec-table-usage-sites.md §2–§3：`$/phpls/table` 的 sites 段。

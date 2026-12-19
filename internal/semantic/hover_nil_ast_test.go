@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/web3d/phpls-go/internal/index"
-	"github.com/web3d/phpls-go/internal/parser"
+	"github.com/web3d/phplsp-server/internal/index"
+	"github.com/web3d/phplsp-server/internal/parser"
 )
 
 // docs/spec-hover-nil-ast.md §4 的回归载体（cases.json 写权在并行棒，本片只允许 internal/semantic 落点）。

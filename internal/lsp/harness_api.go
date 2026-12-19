@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/web3d/phpls-go/internal/index"
-	"github.com/web3d/phpls-go/internal/semantic"
+	"github.com/web3d/phplsp-server/internal/index"
+	"github.com/web3d/phplsp-server/internal/semantic"
 )
 
 // definitionLocs 直接算某点跳转目标（复用 hover 内核的 Decl 位置）。

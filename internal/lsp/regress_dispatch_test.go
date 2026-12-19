@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/web3d/phpls-go/internal/positions"
+	"github.com/web3d/phplsp-server/internal/positions"
 )
 
 // runRequest 执行一个用例请求，归一化成 resultSummary。

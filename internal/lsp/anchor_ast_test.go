@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/web3d/phpls-go/internal/jsonrpc"
-	"github.com/web3d/phpls-go/internal/positions"
+	"github.com/web3d/phplsp-server/internal/jsonrpc"
+	"github.com/web3d/phplsp-server/internal/positions"
 )
 
 // 本文件钉 docs/spec-anchor-ast-gate.md：闭合（仅扫描、无 AST）文档的**调用侧**锚点

@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/web3d/phpls-go/internal/index"
-	"github.com/web3d/phpls-go/internal/semantic"
+	"github.com/web3d/phplsp-server/internal/index"
+	"github.com/web3d/phplsp-server/internal/semantic"
 )
 
 // tableSummary 把 $/phpls/table 响应摊成两套 harness 共用的断言面（切片 8 §5.1）。

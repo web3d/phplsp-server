@@ -17,7 +17,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/web3d/phpls-go/internal/parser"
+	"github.com/web3d/phplsp-server/internal/parser"
 )
 
 // phpsigZipData 是官方 phpsigfiles.zip（214 个 .php 桩，位于 phpstubs/phpruntime/）。

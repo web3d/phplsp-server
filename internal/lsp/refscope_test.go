@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/web3d/phpls-go/internal/positions"
+	"github.com/web3d/phplsp-server/internal/positions"
 )
 
 // TestRefScopeFilterSemantics 钉 spec-request-side-filters §5.3：

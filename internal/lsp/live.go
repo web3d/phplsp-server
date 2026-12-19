@@ -7,7 +7,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/web3d/phpls-go/internal/index"
+	"github.com/web3d/phplsp-server/internal/index"
 )
 
 // 本文件实现 docs/spec-impact-exit.md §4.2：给 `$/phpls/members` 加 B1 平级段 `live`。

@@ -20,8 +20,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/web3d/phpls-go/internal/jsonrpc"
-	"github.com/web3d/phpls-go/internal/positions"
+	"github.com/web3d/phplsp-server/internal/jsonrpc"
+	"github.com/web3d/phplsp-server/internal/positions"
 )
 
 // fingerprintScanReply 把一个线响应归一化成可跨会话对账的指纹（全字段，保序）。

@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/web3d/phpls-go/internal/jsonrpc"
-	"github.com/web3d/phpls-go/internal/positions"
+	"github.com/web3d/phplsp-server/internal/jsonrpc"
+	"github.com/web3d/phplsp-server/internal/positions"
 )
 
 // TestRegressionOverWire 用**真实 stdio 线**跑 cases.json：initialize + didOpen(全部 fixtures)

@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/web3d/phpls-go/internal/jsonrpc"
+	"github.com/web3d/phplsp-server/internal/jsonrpc"
 )
 
 // frameReq 生成一帧请求。

@@ -3,7 +3,7 @@ package index
 import (
 	"strings"
 
-	"github.com/web3d/phpls-go/internal/parser"
+	"github.com/web3d/phplsp-server/internal/parser"
 )
 
 // TableSite 是索引期收集的一个"静态落表位点"原始事实（docs/spec-table-usage-sites.md §1.5）。

@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/web3d/phpls-go/internal/parser"
+	"github.com/web3d/phplsp-server/internal/parser"
 )
 
 // ScanColumnSites 的表驱动钉桩：docs/spec-impact-exit.md §3.2/§3.3/§7.2 的词法事实层。

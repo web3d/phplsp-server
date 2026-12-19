@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/web3d/phpls-go/internal/jsonrpc"
+	"github.com/web3d/phplsp-server/internal/jsonrpc"
 )
 
 // 本文件钉的是 probe 读侧的一条硬要求：**从对端活着的第一秒起就要一直读它的 stdout**。

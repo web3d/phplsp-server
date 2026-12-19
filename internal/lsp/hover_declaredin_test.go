@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/web3d/phpls-go/internal/index"
-	"github.com/web3d/phpls-go/internal/semantic"
+	"github.com/web3d/phplsp-server/internal/index"
+	"github.com/web3d/phplsp-server/internal/semantic"
 )
 
 // TestDeclaredInSuffixOmitsMissingDecl 钉 spec-hover-nb-wording §2.3 第三条：

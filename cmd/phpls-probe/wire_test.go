@@ -4,7 +4,7 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/web3d/phpls-go/internal/jsonrpc"
+	"github.com/web3d/phplsp-server/internal/jsonrpc"
 )
 
 // TestReadReplySkipsServerInitiatedFrames 钉住 probe 线客户端的一条硬要求：

@@ -22,8 +22,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/web3d/phpls-go/internal/jsonrpc"
-	"github.com/web3d/phpls-go/internal/lsp"
+	"github.com/web3d/phplsp-server/internal/jsonrpc"
+	"github.com/web3d/phplsp-server/internal/lsp"
 )
 
 func main() {

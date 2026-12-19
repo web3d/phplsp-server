@@ -4,8 +4,8 @@ package index
 import (
 	"strings"
 
-	"github.com/web3d/phpls-go/internal/doc"
-	"github.com/web3d/phpls-go/internal/parser"
+	"github.com/web3d/phplsp-server/internal/doc"
+	"github.com/web3d/phplsp-server/internal/parser"
 )
 
 // Entry 是索引中的一个符号（含 docblock 合成成员）。

@@ -5,8 +5,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/web3d/phpls-go/internal/logx"
-	"github.com/web3d/phpls-go/internal/lsp"
+	"github.com/web3d/phplsp-server/internal/logx"
+	"github.com/web3d/phplsp-server/internal/lsp"
 )
 
 func main() {

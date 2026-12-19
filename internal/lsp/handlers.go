@@ -5,9 +5,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/web3d/phpls-go/internal/index"
-	"github.com/web3d/phpls-go/internal/parser"
-	"github.com/web3d/phpls-go/internal/semantic"
+	"github.com/web3d/phplsp-server/internal/index"
+	"github.com/web3d/phplsp-server/internal/parser"
+	"github.com/web3d/phplsp-server/internal/semantic"
 )
 
 // locOf 用某文档 mapper 把字节区间转 Location。目标文件未打开时按需读盘建索引。

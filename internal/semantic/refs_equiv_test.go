@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/web3d/phpls-go/internal/index"
-	"github.com/web3d/phpls-go/internal/parser"
+	"github.com/web3d/phplsp-server/internal/index"
+	"github.com/web3d/phplsp-server/internal/parser"
 )
 
 // TestRefsInvertedEquivalence 证明工作区级全局倒排（Workspace.RunsOf/PropRuns）与实时全文扫

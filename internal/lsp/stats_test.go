@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/web3d/phpls-go/internal/jsonrpc"
+	"github.com/web3d/phplsp-server/internal/jsonrpc"
 )
 
 // TestStatsOverWire 走真实 stdio 线驱动 $/phpls/stats，钉住它作为诊断出口的语义。

@@ -3,8 +3,8 @@ package semantic
 import (
 	"strings"
 
-	"github.com/web3d/phpls-go/internal/index"
-	"github.com/web3d/phpls-go/internal/parser"
+	"github.com/web3d/phplsp-server/internal/index"
+	"github.com/web3d/phplsp-server/internal/parser"
 )
 
 // InertPos 判定 off 是否落在「不该响应位置类查询」的文本里：字符串字面量、行注释（`//`、`#`）

@@ -7,7 +7,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/web3d/phpls-go/internal/index"
+	"github.com/web3d/phplsp-server/internal/index"
 )
 
 // fileStat 是增量失效判据：磁盘文件的 size+mtime。warm 启动时据此跳过未变更文件的 AST 重建。

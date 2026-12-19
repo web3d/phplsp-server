@@ -1,0 +1,46 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regress:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # go.mod 只声明 `go 1.26`（不是补丁号），贡献者用任意 1.26.x 都能构建。
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      # build + vet + 全量测试 + 双流回归 + server 自检
+      - name: make regress
+        run: make regress
+
+      # 基线钉值：用例数或断言数变了却没同步哨兵，这里就红
+      # （私有开发仓里这条靠 internal/lsp/scan_regress_test.go 的 TestCasesFilePartition，
+      #  CI 上再钉一层，防止只改 cases.json 不改断言的"假绿"）
+      - name: assert regression baseline
+        run: |
+          set -euo pipefail
+          out=$(go test -count=1 -v ./internal/lsp 2>&1 | grep -E 'REGRESSION:|WIRE: pass' || true)
+          echo "$out"
+          echo "$out" | grep -q 'fail=0'        || { echo "::error::回归存在红灯"; exit 1; }
+          echo "$out" | grep -q 'total=275'     || { echo "::error::主流用例数与基线 275 不符（加/减用例必须同步 scan_regress_test.go 的哨兵）"; exit 1; }
+          echo "$out" | grep -q 'asserted=272'  || { echo "::error::线测断言数与基线 272 不符"; exit 1; }
+
+      - name: assert scan-stream baseline
+        run: |
+          set -euo pipefail
+          out=$(go test -count=1 -v ./internal/lsp -run 'TestScan' 2>&1 | grep -E 'SCAN REGRESSION:|SCAN WIRE:' || true)
+          echo "$out"
+          echo "$out" | grep -q 'fail=0'   || { echo "::error::扫描态回归存在红灯"; exit 1; }
+          echo "$out" | grep -q 'total=14' || { echo "::error::扫描流用例数与基线 14 不符"; exit 1; }

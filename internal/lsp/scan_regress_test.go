@@ -20,8 +20,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/web3d/phpls-go/internal/jsonrpc"
-	"github.com/web3d/phpls-go/internal/positions"
+	"github.com/web3d/phplsp-server/internal/jsonrpc"
+	"github.com/web3d/phplsp-server/internal/positions"
 )
 
 // scanFixtureFiles 是 SCAN 流的可见 fixture 面：主 fixtureFiles（顶层+vendor）∪ scan/ 子目录。

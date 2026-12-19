@@ -4,7 +4,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/web3d/phpls-go/internal/parser"
+	"github.com/web3d/phplsp-server/internal/parser"
 )
 
 // —— $/phpls/impact 的词法事实层（docs/spec-impact-exit.md §3.2/§3.3）——

@@ -1,4 +1,7 @@
-# phpls-go
+# phplsp-server
+
+> Go PHP language server (`go get github.com/web3d/phplsp-server`).
+> 早期内部代号为 `phpls-go`：`docs/` 里的 spec 与运行时缓存目录名仍见该字样，指同一项目。
 
 > A Go language server for **legacy, framework-magic-heavy PHP**, built with one goal in mind:
 > let an AI coding agent (or a human) answer *"who touches this column / which declaration is actually live / who owns this table"* in a single query, instead of grepping a 1,100-file codebase for an hour.

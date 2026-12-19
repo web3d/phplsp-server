@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/web3d/phpls-go/internal/semantic"
+	"github.com/web3d/phplsp-server/internal/semantic"
 )
 
 // anchorOff 将用例定位口径（find/at）复用到 Go 测试里。

@@ -4,7 +4,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/web3d/phpls-go/internal/parser"
+	"github.com/web3d/phplsp-server/internal/parser"
 )
 
 // funcScopes 返回文件内所有函数/方法体的字节区间（顶层 function + 类 method）。

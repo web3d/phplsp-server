@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/web3d/phpls-go/internal/parser"
+	"github.com/web3d/phplsp-server/internal/parser"
 )
 
 // TestTableIndexRoundTrip 是 spec-table-ownership-index §5.3 的第一条 unit，

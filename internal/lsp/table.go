@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/web3d/phpls-go/internal/index"
+	"github.com/web3d/phplsp-server/internal/index"
 )
 
 // 本文件实现 docs/spec-table-ownership-index.md §2.4：非标准只读出口 `$/phpls/table`。

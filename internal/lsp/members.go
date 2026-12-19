@@ -6,8 +6,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/web3d/phpls-go/internal/index"
-	"github.com/web3d/phpls-go/internal/positions"
+	"github.com/web3d/phplsp-server/internal/index"
+	"github.com/web3d/phplsp-server/internal/positions"
 )
 
 // 本文件实现 docs/spec-agent-protocol-extensions.md §3.1：非标准出口 `$/phpls/members`。

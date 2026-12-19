@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/web3d/phpls-go/internal/index"
-	"github.com/web3d/phpls-go/internal/parser"
+	"github.com/web3d/phplsp-server/internal/index"
+	"github.com/web3d/phplsp-server/internal/parser"
 )
 
 // R1 共享 fixture：框架基类（含 1 条 @property 注解 prop，验证注解优先）+ 模型类库。

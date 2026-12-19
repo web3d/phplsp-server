@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/web3d/phpls-go/internal/parser"
+	"github.com/web3d/phplsp-server/internal/parser"
 )
 
 // —— P6 第一片（跨仓取证 §2 的禅道通道）：define('TABLE_X', …) 表名常量还原。

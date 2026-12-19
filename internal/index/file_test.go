@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/web3d/phpls-go/internal/parser"
+	"github.com/web3d/phplsp-server/internal/parser"
 )
 
 // TestBuildFileDocIsSummary 是切片 A（Entry.Doc 摘要化）的回归锁：

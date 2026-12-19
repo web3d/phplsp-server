@@ -5,9 +5,9 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/web3d/phpls-go/internal/index"
-	"github.com/web3d/phpls-go/internal/parser"
-	"github.com/web3d/phpls-go/internal/semantic"
+	"github.com/web3d/phplsp-server/internal/index"
+	"github.com/web3d/phplsp-server/internal/parser"
+	"github.com/web3d/phplsp-server/internal/semantic"
 )
 
 // 本文件实现 docs/spec-typed-member-refs.md 的查询侧三项：

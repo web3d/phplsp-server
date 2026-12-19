@@ -4,8 +4,8 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/web3d/phpls-go/internal/index"
-	"github.com/web3d/phpls-go/internal/parser"
+	"github.com/web3d/phplsp-server/internal/index"
+	"github.com/web3d/phplsp-server/internal/parser"
 )
 
 func build(t *testing.T, srcs map[string]string) (uri string, f *parser.File, fi *index.FileIndex, w *index.Workspace) {

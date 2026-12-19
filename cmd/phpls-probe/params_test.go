@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/web3d/phpls-go/internal/jsonrpc"
+	"github.com/web3d/phplsp-server/internal/jsonrpc"
 )
 
 // 本文件钉 docs/spec-probe-request-params.md 的验收面：

@@ -6,11 +6,11 @@ import (
 	"io"
 	"strings"
 
-	"github.com/web3d/phpls-go/internal/index"
-	"github.com/web3d/phpls-go/internal/jsonrpc"
-	"github.com/web3d/phpls-go/internal/parser"
-	"github.com/web3d/phpls-go/internal/positions"
-	"github.com/web3d/phpls-go/internal/semantic"
+	"github.com/web3d/phplsp-server/internal/index"
+	"github.com/web3d/phplsp-server/internal/jsonrpc"
+	"github.com/web3d/phplsp-server/internal/parser"
+	"github.com/web3d/phplsp-server/internal/positions"
+	"github.com/web3d/phplsp-server/internal/semantic"
 )
 
 // baseName 取 URI/路径的末段（去 file:// 前缀与查询串）。
