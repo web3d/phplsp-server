@@ -1,0 +1,13 @@
+{
+  "globals": null,
+  "imports": null,
+  "namespace": "sample\\framework",
+  "symbols": [
+    "class:objectModel",
+    "method:objectModel::__construct",
+    "method:objectModel::create",
+    "method:objectModel::load",
+    "property:objectModel::$id",
+    "property:objectModel::$inheritedClass"
+  ]
+}

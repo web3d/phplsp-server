@@ -1,0 +1,20 @@
+{
+  "globals": [
+    {
+      "Name": "SAMPLE_DEBUG",
+      "StartByte": 148,
+      "EndByte": 162
+    }
+  ],
+  "imports": null,
+  "namespace": "",
+  "symbols": [
+    "class:storyModel",
+    "const:SAMPLE_DEBUG",
+    "function:sample_slug",
+    "method:storyModel::browse",
+    "method:storyModel::buildQuery",
+    "method:storyModel::create",
+    "property:storyModel::$table"
+  ]
+}

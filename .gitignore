@@ -1,0 +1,8 @@
+/build/
+/dist/
+/var/
+*.test
+/.watch/
+/phpls-server
+/z7
+/phpls-probe

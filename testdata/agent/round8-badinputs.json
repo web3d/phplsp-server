@@ -1,0 +1,133 @@
+{
+  "_purpose": "第八轮发射前「闸门 10＝坏输入静默面」样本清单（AB-PROTOCOL 第 18 条①②、docs/spec-empty-answer-reasons.md §3 A1–A8 + N1–N3、`internal/lsp/phpls_reason.go` 的六值封闭集）。喂给 `phpls-probe query --file`，由 round8-preflight.sh 的 G11 闸逐条核验：凡空答必带 emptyReason、凡有结果必不带该键、期望报错的必须报错、未知键走 warn。",
+  "_usage": "round8-preflight.sh 把 cases[] 的 id/method/query/root 抽成探针形状（顶层数组）写进 scratch，按 root 分组各发一次 query；expect/reason/warnContains/truncated 是判卷字段，不进请求。语料全程只读。",
+  "_roots": {
+    "legacy-cms": "/example/corpora/legacy-cms（第八轮题面语料）",
+    "zentao": "/example/corpora/pms-fork（禅道侧出口体检，spec §4.4 原始打法）"
+  },
+  "_emptyReason_六值": [
+    "empty-param",
+    "target-not-resolved",
+    "unknown-keys:[…]",
+    "scan-capped",
+    "open-only",
+    "no-match"
+  ],
+  "_note": "第 18 条①：入参只走 query 字段的裸 JSON（顶层键会被探针 json.Unmarshal 静默丢弃）。A7 的 colunm 是**故意写错的键**，用来验 warn 通道；A11 与 A10 同形（实测 `members {host:\"\"}` 回 total=86907 整词面，不是空答）⇒ N2 负控位；A13 是 spec §2 表第六行的 open-only 候选（实测值随版本漂移，故只断言\"必带归因\"、不断言具体值）。 A13/A15 为版本敏感靶（expect=any：只断言\"空答必带归因、有结果必不带\"不变式，不锁具体取值）；六值里的 scan-capped 需人为压低 impactScanCap 才能触发，属 cases.json 单测覆盖，不进本预检。",
+  "cases": [
+    {
+      "id": "A1",
+      "root": "legacy-cms",
+      "expect": "empty",
+      "reason": "empty-param",
+      "method": "$/phpls/table",
+      "query": "{\"table\":\"\"}"
+    },
+    {
+      "id": "A2",
+      "root": "legacy-cms",
+      "expect": "empty",
+      "reason": "target-not-resolved",
+      "method": "$/phpls/table",
+      "query": "{\"table\":\"zz_no_such_table\"}"
+    },
+    {
+      "id": "A3",
+      "root": "legacy-cms",
+      "expect": "nonempty",
+      "method": "$/phpls/table",
+      "query": "{\"table\":\"order\",\"withFamily\":true}"
+    },
+    {
+      "id": "A4",
+      "root": "legacy-cms",
+      "expect": "empty",
+      "reason": "empty-param",
+      "method": "$/phpls/impact",
+      "query": "{\"column\":\"status\"}"
+    },
+    {
+      "id": "A5",
+      "root": "legacy-cms",
+      "expect": "empty",
+      "reason": "no-match",
+      "method": "$/phpls/impact",
+      "query": "{\"table\":\"order\",\"column\":\"zz_nocol\"}"
+    },
+    {
+      "id": "A6",
+      "root": "legacy-cms",
+      "expect": "error",
+      "method": "$/phpls/impact",
+      "query": "{\"host\":\"ZzNoSuchHost\",\"column\":\"status\"}"
+    },
+    {
+      "id": "A7",
+      "root": "legacy-cms",
+      "expect": "nonempty",
+      "warnContains": "unknown-keys:[colunm]",
+      "method": "$/phpls/impact",
+      "query": "{\"table\":\"order\",\"column\":\"status\",\"colunm\":\"x\",\"limit\":5}"
+    },
+    {
+      "id": "A8",
+      "root": "legacy-cms",
+      "expect": "nonempty",
+      "truncated": true,
+      "method": "$/phpls/impact",
+      "query": "{\"table\":\"order\",\"column\":\"status\",\"limit\":3}"
+    },
+    {
+      "id": "A9",
+      "root": "legacy-cms",
+      "expect": "empty",
+      "reason": "target-not-resolved",
+      "method": "$/phpls/members",
+      "query": "{\"host\":\"ZzNoSuchHost\",\"name\":\"x\"}"
+    },
+    {
+      "id": "A10",
+      "root": "legacy-cms",
+      "expect": "nonempty",
+      "method": "$/phpls/members",
+      "query": "{}"
+    },
+    {
+      "id": "A11",
+      "root": "legacy-cms",
+      "expect": "nonempty",
+      "method": "$/phpls/members",
+      "query": "{\"host\":\"\"}"
+    },
+    {
+      "id": "A12",
+      "root": "legacy-cms",
+      "expect": "empty",
+      "reason": "empty-param",
+      "method": "$/phpls/impact",
+      "query": "{}"
+    },
+    {
+      "id": "A13",
+      "root": "zentao",
+      "expect": "any",
+      "method": "$/phpls/impact",
+      "query": "{\"table\":\"story\",\"column\":\"title\"}"
+    },
+    {
+      "id": "A14",
+      "root": "zentao",
+      "expect": "empty",
+      "reason": "target-not-resolved",
+      "method": "$/phpls/impact",
+      "query": "{\"table\":\"zz_nope\",\"column\":\"x\"}"
+    },
+    {
+      "id": "A15",
+      "root": "zentao",
+      "expect": "any",
+      "method": "$/phpls/table",
+      "query": "{\"table\":\"zt_own_base\"}"
+    }
+  ]
+}

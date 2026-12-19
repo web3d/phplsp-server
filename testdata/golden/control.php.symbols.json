@@ -1,0 +1,21 @@
+{
+  "globals": null,
+  "imports": [
+    {
+      "Kind": "normal",
+      "Names": [
+        "sample\\model\\storyModel"
+      ],
+      "Alias": ""
+    }
+  ],
+  "namespace": "sample\\control",
+  "symbols": [
+    "class:storyControl",
+    "method:storyControl::__construct",
+    "method:storyControl::browse",
+    "method:storyControl::create",
+    "method:storyControl::edit",
+    "property:storyControl::$story"
+  ]
+}

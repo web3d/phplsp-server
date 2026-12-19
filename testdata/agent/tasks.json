@@ -1,0 +1,76 @@
+{
+  "repos": {
+    "legacy-cms": "/example/corpora/legacy-cms",
+    "zentao": "/example/corpora/pms-fork"
+  },
+  "tasks": [
+    {
+      "id": "T1",
+      "repo": "legacy-cms",
+      "question": "在 legacy-cms 一方代码（app/、app/、Addons/，排除 vendor/vendor2nd/框架内嵌拷贝）中，order 表（投保订单，Acme\\Insurance\\Model\\Order，$tableName='order'）的 sn 列在哪些地方被读或被写？请给出全部 SQL 级读写落点：查询条件、字段清单、数据写入、原生 SQL、模型 sn 访问器（oneBySn/findBySn/makeSn）的定义与调用点。",
+      "anchor": {
+        "file": "shop/Controller/WorkOrderController.php",
+        "line": 397
+      },
+      "gold": "golden/T1.json",
+      "notes": "ThinkPHP 混合派发：字面量 M('order') 链、命名空间模型 new Order + use 导入解析、访问器方法名间接绑定字段（oneBySn 内部才有 where(['sn'=>…])，按字段名索引连不上调用点）、原生 SQL 字符串（AgencyBillLogic/Order::getAbnormalIds）。同名字段污染：policy.sn/work_order.sn/recharge_order.sn 均为不同表的列。"
+    },
+    {
+      "id": "T2",
+      "repo": "zentao",
+      "question": "在 pms-fork 中，module/task/model.php:1442 定义的 taskModel::start($taskID) 被哪些语句调用？注意调用方都写成 $this->task->start(...)，$this->task 由框架 __get 魔术解析，没有任何显式类型或名字关联到 task model，请找出全部调用落点并说明解析机制。",
+      "anchor": {
+        "file": "module/task/model.php",
+        "line": 1442
+      },
+      "gold": "golden/T2.json",
+      "notes": "ZenTao 属性魔术断链：framework/base/control.class.php:127 与 framework/base/model.class.php:150 的 __get → framework/base/router.class.php:1343 modelByGuess('task') → 按模块名加载 module/task/model.php 单例。同名方法 start 在 execution/project/todo/testtask 等模块各有定义与调用，构成大规模同名噪声。"
+    },
+    {
+      "id": "T3",
+      "repo": "legacy-cms",
+      "question": "legacy-cms 中 admin/Controller/OrderController.php:427 的订单链 $model->field($field)->where($where)->order('id desc')->select()（$model=new Order，绑定 order 表）：每个链环（field/where/order/select）的定义落点各在哪个文件哪一行？其中哪些环靠 @return $this 传递接收者类型、哪些环靠 ThinkPHP Model::__call 魔术（order 不在 Model 上显式定义）？并列出订单域内同形状多跳链的其它调用点。",
+      "anchor": {
+        "file": "admin/Controller/OrderController.php",
+        "line": 427
+      },
+      "gold": "golden/T3.json",
+      "notes": "跨文件链式：链环定义全部在 vendor/ThinkPHP/Library/Think/Model.php（框架内嵌，此处允许进金标因为链式解析终点就是它）；接收者类型要穿过 app/insurance/Model/Order.php → Base/Order.php（use Think\\Model）两级继承才到框架。order/group/count 无显式方法体，静态按名索引必断（对应 phpls-go 80e7e92 修的 @return $this 场景的真实库版本）。"
+    },
+    {
+      "id": "T4",
+      "repo": "legacy-cms",
+      "question": "legacy-cms 一方代码里 oneBySn / findBySn / makeSn / makeCheckSn 这四个访问器在多个模型类上同名存在（投保订单 Order、Auser\\Order、充值订单 RechargeOrder、投保组合 PolicyCombination），调用点文本高度同形（例如 $order = $model->oneBySn($order_sn); 在多个文件里逐字相同）。请列出**实际落到 order 表**（app/insurance/Model/Base/Order.php:52 的 $tableName='order'，即 Order / Auser\\Order 这条继承链）的全部调用点，排除落到 recharge_order、policy_combination 等其它同名方法上的调用，也排除被注释掉的代码；只报调用点，定义行不要报。",
+      "anchor": {
+        "file": "shop/Controller/PaymentController.php",
+        "line": 36
+      },
+      "gold": "golden/T4.json",
+      "notes": "同名异表文本错配：25 个 grep 可见调用点中仅 13 个属于 order 表，12 个是干扰（10 个别的表 + 2 个注释行，其中 OpenBizOrder.php:62 文本含 (new Order)->oneBySn 但整行被注释）。判定需要接收者类型（同一函数内最后一次 $model/$orderModel = new X），变量名 $order/$order_sn 不可作依据。本题主量 precision；裸 grep 上限约为 13/25 精度，桥的 textDocument/definition 能逐点直答（实测 13/13 gold 与 8/8 非空陷阱一致）。打分：--kinds call --scope closed --tol 2。"
+    },
+    {
+      "id": "T5",
+      "repo": "legacy-cms",
+      "question": "在 legacy-cms 一方代码（app/、app/、Addons/，排除 vendor/vendor2nd/ 框架内嵌拷贝）中，哪些地方调用了模型方法 `Acme\\Insurance\\Model\\Order::generateQueryParams`？请给出**全部调用点**，包含通过 Order 的子类 / trait 家族继承落到同一个方法的调用。",
+      "anchor": "app/insurance/Model/Order.php:698 (generateQueryParams 声明)",
+      "gold": "golden/T5.json",
+      "notes": "第四轮题面，作废轮：bridgeMissed=[] 且 hardPoints=0，开跑前已知注定满分（AB-PROTOCOL「第五轮起的判别题闸门」即由此新增）。金标 29 条 closed call / excluded 222 条，独立冻结未用桥。保留仅为取证题型缺陷，不再用于差分结论。"
+    },
+    {
+      "id": "T6",
+      "repo": "legacy-cms",
+      "question": "在 legacy-cms 一方代码（app/、app/、Addons/ 与根 *.php，排除 vendor/、vendor2nd/ 框架内嵌拷贝）中，哪些地方**静态即可判定运行时会落到业务表 `order`（投保订单）**？请给出全部落表位点，四类都要：模型类的 `$tableName` / `$trueTableName` 声明；经继承链绑定到该表的模型类（子类文件里没有表名文本，绑定来自父类）；`M('order')` / `M('Order')` / `D(...)` 工厂调用；原生 SQL 字符串里处于表位置的 `order`（含 `alter table` 一类 DDL）。",
+      "anchor": "app/insurance/Model/Base/Order.php:52 ($tableName='order')",
+      "gold": "golden/T6.json",
+      "notes": "第五轮题面，过 §16.6 四道闸门后选定：bridgeMissed 类面 7 / 位点面 9（≥2）、hardPoints 14（≥3，含 M('Order')->query 的跨行 SQL 表位回溯与两级继承绑定）。金标 14 位点 / 10 类 / 183 排除，四类写法 grep 对账 UNACCOUNTED=0，主控独立复验见 golden/T6.json 的 goldNote。打分：--kinds definition,read,write --scope closed --tol 2（tol 2 使 AgencyBillLogic 636/638 任答一行两条全中，两组对称）。 【第五轮实测 2026-12-18：bridge_only=0、Δrecall 0.00pp、p=1.0000，六份答案五份同一组 14 行 ⇒ 判为再次无效测量（裸组满分），非证伪；结果 testdata/agent/results/2026-12-18-round5/README.md。新闸门 7 见 AB-PROTOCOL。】"
+    },
+    {
+      "id": "T7-sheet12",
+      "repo": "legacy-cms",
+      "question": "下面是一份 12 题的闭卷卷（Q1–Q12）。每题给出仓库内一个或多个 `$this->方法名(...)` 调用位点（`文件:行`，行号 1 基，附位点行原文）。位点宿主类自身均**不声明**该方法；真实落点 = 沿位点宿主类**命名空间感知的 `extends` 链**自下而上**第一个**声明该方法的方法声明行（就近绑定；单继承，无 trait/魔术兜底参与本卷）。注意：同一方法短名在不同位点组的落点可能不同，逐题独立作答，不许相互摊平。每题对给出的**每个位点**各答一个落点 `file`+`line`（相对仓库根路径、1 基行号）；同一题内多位点通常同落点，允许重复。交卷格式：JSON 数组 `[{\"site\":\"<位点file>:<位点line>\",\"file\":\"<落点file>\",\"line\":<落点line>}]`。\n\nQ1（method `error`，8 个位点）：\n- api/Controller/Cuser/UserController.php:37 — `$this->error($e->getMessage());`\n- api/Controller/Cuser/OrderController.php:56 — `$this->error($exc->getMessage());`\n- api/Controller/AgencyTodoController.php:19 — `$this->error('尚未实现!');`\n- api/Base/PlatController.php:29 — `$this->error('无效用户数据, 请登录后重试');`\n- api/Controller/UploaderController.php:94 — `$this->error([`\n- api/Controller/CommonController.php:29 — `$this->error('未传参');`\n- api/Controller/Platform/AgencyTodoController.php:54 — `$this->error($e->getMessage());`\n- api/Controller/Platform/ThirdController.php:72 — `return $this->error('非法操作');`\n\nQ2（method `error`，13 个位点）：\n- shop/Base/Controller.php:84 — `return $this->error('' . $th->getMessage(), U('Index/index'));`\n- shop/Controller/OrderPaymentController.php:52 — `$this->error('请先登录后再操作！', U('Index/index'));`\n- admin/Controller/LegacyDeptController.php:55 — `return $this->error('' . $exc->getMessage());`\n- shop/Controller/MessageController.php:103 — `$this->error('消息不存在');`\n- shop/Controller/ReportController.php:106 — `return $this->error('' . $exc->getMessage());`\n- admin/Controller/StatController.php:116 — `return $this->error('' . $exc->getMessage());`\n- api/Controller/RechargeOrderPaymentController.php:27 — `$this->error(\"订单异常\");`\n- admin/Controller/BusinessSettlementController.php:44 — `return $this->error('此页面已停用');`\n- admin/Controller/FormBatchController.php:69 — `return $this->error('' . $exc->getMessage());`\n- shop/Controller/ArticleController.php:41 — `$this->error('获取列表数据失败！');`\n- admin/Controller/FileController.php:51 — `$this->error('参数错误！');`\n- admin/Controller/TenantAgencyAuthController.php:50 — `$this->error('参数无效');`\n- admin/Controller/TenantStaffAuthController.php:52 — `$this->error('参数无效');`\n\nQ3（method `success`，9 个位点）：\n- api/Controller/Platform/ProductController.php:162 — `$this->success();`\n- api/Controller/Platform/AgencyPaymentApplyController.php:97 — `$this->success(\"申请提交成功!\");`\n- api/Controller/Platform/AgencyController.php:514 — `return $this->success('客户信息更新成功');`\n- api/Controller/Platform/PtagController.php:92 — `$this->success('分类添加成功');`\n- api/Controller/Platform/PcategoryController.php:91 — `$this->success('分类添加成功');`\n- api/Controller/Platform/BalanceTransferController.php:99 — `return $this->success(\"余额转移申请通过!\");`\n- api/Controller/Platform/ThirdUserController.php:77 — `return $this->success('success');`\n- api/Controller/Platform/AgencyDeptController.php:162 — `$this->success('操作成功');`\n- api/Controller/Platform/ThirdController.php:89 — `return $this->success();`\n\nQ4（method `success`，6 个位点）：\n- admin/Controller/OrderPaymentController.php:45 — `return $this->success('退款成功!');`\n- shop/Controller/PolicyController.php:131 — `return $this->success($pagingObj);`\n- admin/Controller/RechargeOrderController.php:34 — `return $this->success('审核成功，订单已生效', U('/think/lists/model/recharge_order'));`\n- admin/Controller/ClaimController.php:82 — `return $this->success($pagingObj);`\n- shop/Controller/ReferenceController.php:44 — `return $this->success('保存成功');`\n- admin/Controller/ProductModelController.php:56 — `$this->success('复制成功 '.$copyRes);`\n\nQ5（method `getPlanCode`，2 个位点）：\n- app/insurance/Sync/Adapter/Yatai/PolicySyncBase.php:276 — `return $this->getPlanCode($config); // 方案代码`\n- app/insurance/Sync/Adapter/Sinosig/PolicySync.php:335 — `$planCode = $this->getPlanCode($base['plan_code']);`\n\nQ6（method `getPlanCode`，1 个位点）：\n- app/insurance/Logic/Special/SpecialProduct/SpecialProduct.php:16 — `$planCode = $this->getPlanCode($product_code);`\n\nQ7（method `getProductCode`，1 个位点）：\n- app/insurance/Sync/Adapter/Yatai/PolicySyncBase.php:269 — `$code = $this->getProductCode($config);`\n\nQ8（method `regex`，1 个位点）：\n- app/insurance/Sync/Adapter/z_history/Guoshoucai_secondchannel/PolicySync.php:328 — `if(! $this->regex($cert_code, '/^[DSPGEW][A-Z0-9]{7,8}$/')){`\n\nQ9（method `generateSumFiled`，1 个位点）：\n- app/finance/Logic/Handle/Adapter/System/FinanceHandle.php:43 — `$orderFields = $this->generateSumFiled('salesman_p_uid,salesman_dept', $orderFields);`\n\nQ10（method `initOrderWhere`，1 个位点）：\n- app/finance/Logic/Handle/Adapter/System/FinanceHandle.php:39 — `$orderWhere =$this->initOrderWhere(['year_month'=>$year_month,'salesman_dept'=>['in',$salesman_depts]]);`\n\nQ11（method `financeCommissionIsExist`，2 个位点）：\n- app/finance/Logic/Handle/Adapter/Area/FinanceHandle.php:62 — `$this->financeCommissionIsExist($isExistParams); // 如果存在则会报错`\n- app/finance/Logic/Handle/Adapter/Personal/FinanceHandle.php:54 — `$this->financeCommissionIsExist($isExistParams); // 如果存在则会报错`\n\nQ12（method `prePay`，1 个位点）：\n- app/common/Payment/Adapter/YbWxAdapter.php:66 — `$prePayRes = $this->prePay(`",
+      "anchor": "api/Base/BaseController.php:100",
+      "gold": "golden/T7-sheet12.json",
+      "notes": "第六轮题轴（$this-> 继承链就近绑定，12 题闭集）。金标派生：golden/T7.json（74 行）按 12 个落点键**纯过滤**得 46 行 → 塌缩 12 簇；pure-filter 与零改写由主控独立核对（docs/spec-round6-wiring.md §1）。金标行全部原文取证，不含任何桥输出。选行规则：一题一簇、BaseController 家族 4/12=0.333（≤1/3）、单落点文件 ≤3/12。可分性取证见 results/2026-12-18-round6-sheet/discriminability.md（4 个一方 `abstract class BaseAdapter`、`Api\\Controller\\RechargeOrderPaymentController` 的 use Think\\Controller 陷阱等）。打分：`-kinds definition --scope closed --tol 2`，金标塌缩后分母是簇数。本轮测的是「桥+说明书」，不是桥的裸能力（AB-PROTOCOL 口径）。接线与闸门 7 判据见 docs/spec-round6-wiring.md §2。"
+    }
+  ]
+}

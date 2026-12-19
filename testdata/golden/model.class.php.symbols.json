@@ -1,0 +1,20 @@
+{
+  "globals": null,
+  "imports": null,
+  "namespace": "sample\\framework",
+  "symbols": [
+    "class:baseModel",
+    "const:baseModel::TABLE_PREFIX",
+    "interface:containerInterface",
+    "method:baseModel::__construct",
+    "method:baseModel::__get",
+    "method:baseModel::buildQuery",
+    "method:baseModel::delete",
+    "method:baseModel::get",
+    "method:containerInterface::get",
+    "method:singletonTrait::getInstance",
+    "property:baseModel::$sqls",
+    "property:baseModel::$table",
+    "trait:singletonTrait"
+  ]
+}

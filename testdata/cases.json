@@ -1,0 +1,4516 @@
+[
+  {
+    "id": "boot-dash-flags",
+    "origin": "2e876c4 transport flags skipped as roots",
+    "file": "declhover.php",
+    "find": "class DeclFixture",
+    "at": "DeclFixture",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "decl fixture"
+      ]
+    }
+  },
+  {
+    "id": "hover-decl-method-doc",
+    "origin": "declaration docblock hover",
+    "file": "declhover.php",
+    "find": "public function declared\\(\\)",
+    "at": "declared",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "Declared method prose"
+      ]
+    }
+  },
+  {
+    "id": "hover-param-signature",
+    "origin": "2026-09-02 signature params had no hint",
+    "file": "hovervars.php",
+    "find": "public function getDeductCost\\(\\$levelId, \\$uid = 0\\)",
+    "at": "levelId",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "参数"
+      ],
+      "notContains": [
+        "局部变量"
+      ]
+    }
+  },
+  {
+    "id": "hover-param-default-value",
+    "origin": "2026-09-02 signature params had no hint",
+    "file": "hovervars.php",
+    "find": "public function getDeductCost\\(\\$levelId, \\$uid = 0\\)",
+    "at": "uid",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "参数",
+        "未声明类型"
+      ]
+    }
+  },
+  {
+    "id": "hover-param-dollar-sigil",
+    "origin": "2026-09-02 cursor on $ yielded no hint",
+    "file": "hovervars.php",
+    "find": "public function getDeductCost\\(\\$levelId, \\$uid = 0\\)",
+    "at": "uid",
+    "cursor": "dollar",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "参数"
+      ]
+    }
+  },
+  {
+    "id": "hover-param-doc-type",
+    "origin": "param type from @param prose",
+    "file": "hovervars.php",
+    "find": "public function typed\\(\\$count, VarsFixture \\$obj\\)",
+    "at": "count",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "参数",
+        "@param"
+      ]
+    }
+  },
+  {
+    "id": "hover-param-class-typed",
+    "origin": "typed formal parameter in signature",
+    "file": "hovervars.php",
+    "find": "public function typed\\(\\$count, VarsFixture \\$obj\\)",
+    "at": "obj",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "参数"
+      ]
+    }
+  },
+  {
+    "id": "hover-topfn-param",
+    "origin": "top-level function signature params",
+    "file": "hovervars.php",
+    "find": "function topFn\\(\\$alpha, \\$beta = 'x'\\)",
+    "at": "beta",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "参数"
+      ]
+    }
+  },
+  {
+    "id": "hover-reassigned-param",
+    "origin": "2026-09-02 reassigned param mislabelled 局部变量",
+    "file": "hovervars.php",
+    "find": "\\$levelId = self::FIX_CONST;",
+    "at": "levelId",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "参数"
+      ],
+      "notContains": [
+        "局部变量"
+      ]
+    }
+  },
+  {
+    "id": "hover-reassigned-param-use",
+    "origin": "2026-09-02 reassigned param mislabelled 局部变量",
+    "file": "hovervars.php",
+    "find": "return \\$levelId \\+ \\$uid;",
+    "at": "levelId",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "参数"
+      ],
+      "notContains": [
+        "局部变量"
+      ]
+    }
+  },
+  {
+    "id": "def-param-to-signature",
+    "origin": "parameter definition jumps to signature line",
+    "file": "hovervars.php",
+    "find": "return \\$levelId \\+ \\$uid;",
+    "at": "levelId",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "hovervars.php"
+      ],
+      "lineContains": "function getDeductCost"
+    }
+  },
+  {
+    "id": "hover-local-scalar",
+    "origin": "2026-09-02 scalar-assigned local had no hint",
+    "file": "hovervars.php",
+    "find": "\\$str = 'scalar';",
+    "at": "str",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "局部变量",
+        "string"
+      ]
+    }
+  },
+  {
+    "id": "hover-local-array",
+    "origin": "2026-09-02 array-assigned local had no hint",
+    "file": "hovervars.php",
+    "find": "\\$arr = \\['a', 'b'\\];",
+    "at": "arr",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "局部变量",
+        "array"
+      ]
+    }
+  },
+  {
+    "id": "hover-local-call",
+    "origin": "2026-09-02 call-result local had no hint",
+    "file": "hovervars.php",
+    "find": "\\$call = strlen\\(\\$str\\);",
+    "at": "call",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "局部变量"
+      ]
+    }
+  },
+  {
+    "id": "hover-prop-decl-plain",
+    "origin": "2026-09-02 property declaration mislabelled 局部变量",
+    "file": "hovervars.php",
+    "find": "protected \\$plainProp = 'plain';",
+    "at": "plainProp",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "class property"
+      ],
+      "notContains": [
+        "局部变量"
+      ]
+    }
+  },
+  {
+    "id": "hover-prop-decl-phpdoc",
+    "origin": "@var typed property declaration",
+    "file": "hovervars.php",
+    "find": "protected \\$typedProp = 'tp';",
+    "at": "typedProp",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "class property",
+        "string"
+      ]
+    }
+  },
+  {
+    "id": "hover-prop-decl-public",
+    "origin": "public property declaration default value",
+    "file": "hovervars.php",
+    "find": "public \\$publicProp = 'pub';",
+    "at": "publicProp",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "class property",
+        "pub"
+      ]
+    }
+  },
+  {
+    "id": "hover-const-decl",
+    "origin": "2026-09-02 class constant declaration had no hint",
+    "file": "hovervars.php",
+    "find": "const FIX_CONST = 11;",
+    "at": "FIX_CONST",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "class constant of",
+        "VarsFixture"
+      ]
+    }
+  },
+  {
+    "id": "refs-const-decl",
+    "origin": "constant declaration references its use sites",
+    "file": "hovervars.php",
+    "find": "const FIX_CONST = 11;",
+    "at": "FIX_CONST",
+    "request": "references",
+    "expect": {
+      "minCount": 2,
+      "basenames": [
+        "hovervars.php"
+      ]
+    }
+  },
+  {
+    "id": "hover-suppress-in-string",
+    "origin": "2ebd6bd hint guard inside string literals",
+    "file": "hovervars.php",
+    "find": "'inStringMarker VarsFixture'",
+    "at": "VarsFixture",
+    "request": "hover",
+    "expect": {
+      "absent": true
+    }
+  },
+  {
+    "id": "hover-suppress-in-comment",
+    "origin": "25e0260 suppression stays final after ns word extension",
+    "file": "hovervars.php",
+    "find": "// see VarsFixture in comment marker",
+    "at": "VarsFixture",
+    "request": "hover",
+    "expect": {
+      "absent": true
+    }
+  },
+  {
+    "id": "docsymbol-fixture",
+    "origin": "document symbol outline of a fixture",
+    "file": "hovervars.php",
+    "find": "class VarsFixture",
+    "request": "documentSymbol",
+    "expect": {
+      "contains": [
+        "VarsFixture",
+        "getDeductCost"
+      ]
+    }
+  },
+  {
+    "id": "symbol-workspace",
+    "origin": "workspace symbol finds fixture class",
+    "file": "hovervars.php",
+    "find": "class VarsFixture",
+    "request": "workspaceSymbol",
+    "query": "VarsFixture",
+    "expect": {
+      "contains": [
+        "hovervars.php"
+      ]
+    }
+  },
+  {
+    "id": "hover-newexpr-chain",
+    "origin": "35d65f2 (new Class)-> chain resolution",
+    "file": "newchain.php",
+    "find": "->where\\('ok'\\)",
+    "at": "where",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "where"
+      ]
+    }
+  },
+  {
+    "id": "hover-newexpr-field-segment",
+    "origin": "35d65f2 (new Class)-> field segment",
+    "file": "newchain.php",
+    "find": "->where\\('field-seg'\\)",
+    "at": "where",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "where"
+      ]
+    }
+  },
+  {
+    "id": "hover-newexpr-ctor-args",
+    "origin": "0036841 constructor args inside (new Class(...))->",
+    "file": "newchain.php",
+    "find": "\\)\\)->getByName\\('a'\\)",
+    "at": "getByName",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "__call"
+      ]
+    }
+  },
+  {
+    "id": "hover-magic-prefix-family",
+    "origin": "35d65f2 __call auto-recognition (prefix rules)",
+    "file": "newchain.php",
+    "find": "->countByName\\('a'\\)",
+    "at": "countByName",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "__call"
+      ]
+    }
+  },
+  {
+    "id": "hover-inherited-const",
+    "origin": "2ebd6bd inherited constant resolution",
+    "file": "newchain.php",
+    "find": "return MagicChild::SHARED;",
+    "at": "SHARED",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "类常量"
+      ]
+    }
+  },
+  {
+    "id": "hover-self-scope-const",
+    "origin": "a5756d5 self:: member resolution",
+    "file": "newchain.php",
+    "find": "return self::OWN . static::SHARED;",
+    "at": "OWN",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "类常量"
+      ]
+    }
+  },
+  {
+    "id": "hover-static-scope-const",
+    "origin": "a5756d5 static:: member resolution",
+    "file": "newchain.php",
+    "find": "return self::OWN . static::SHARED;",
+    "at": "SHARED",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "类常量"
+      ]
+    }
+  },
+  {
+    "id": "hover-parent-method",
+    "origin": "a5756d5 parent:: member resolution",
+    "file": "newchain.php",
+    "find": "return parent::baseMethod\\(\\);",
+    "at": "baseMethod",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "baseMethod"
+      ]
+    }
+  },
+  {
+    "id": "def-inherited-const",
+    "origin": "2ebd6bd inherited constant jumps to the declaring parent",
+    "file": "newchain.php",
+    "find": "return MagicChild::SHARED;",
+    "at": "SHARED",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "newchain.php"
+      ],
+      "lineContains": "const SHARED"
+    }
+  },
+  {
+    "id": "completion-newexpr-receiver",
+    "origin": "35d65f2 completion on (new Class)-> receiver",
+    "file": "newchain.php",
+    "find": "return \\(new Builder\\(\\)\\)->select",
+    "at": "->",
+    "cursor": "after",
+    "request": "completion",
+    "expect": {
+      "labels": [
+        "select",
+        "from"
+      ]
+    }
+  },
+  {
+    "id": "hover-builtin-constant",
+    "origin": "2ebd6bd builtin constant hover",
+    "file": "newchain.php",
+    "find": "return \\$s \\. PHP_EOL;",
+    "at": "PHP_EOL",
+    "request": "hover",
+    "expect": {
+      "nonEmpty": true
+    }
+  },
+  {
+    "id": "hover-classword-suppressed-in-string",
+    "origin": "2ebd6bd hint guard inside string literals",
+    "file": "newchain.php",
+    "find": "'Builder and MagicChild::SHARED inside a string'",
+    "at": "Builder",
+    "request": "hover",
+    "expect": {
+      "absent": true
+    }
+  },
+  {
+    "id": "impl-interface-implements",
+    "origin": "d90f3d4 implementors found via clause text scan",
+    "file": "implmore.php",
+    "find": "interface SyncIface",
+    "at": "SyncIface",
+    "request": "implementation",
+    "expect": {
+      "basenames": [
+        "implmore.php"
+      ],
+      "minCount": 1,
+      "anyLineContains": [
+        "class SyncBase"
+      ]
+    }
+  },
+  {
+    "id": "impl-base-extends",
+    "origin": "findSubClasses via index superTypes",
+    "file": "implmore.php",
+    "find": "class SyncBase implements SyncIface",
+    "at": "SyncBase",
+    "request": "implementation",
+    "expect": {
+      "basenames": [
+        "implmore.php"
+      ],
+      "minCount": 1,
+      "anyLineContains": [
+        "class SyncLeaf"
+      ]
+    }
+  },
+  {
+    "id": "def-implements-clause",
+    "origin": "implements clause resolves to the interface",
+    "file": "implmore.php",
+    "find": "class SyncBase implements SyncIface",
+    "at": "SyncIface",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "implmore.php"
+      ],
+      "lineContains": "interface SyncIface"
+    }
+  },
+  {
+    "id": "refs-exclude-gitignored",
+    "origin": "c33321d gitignore-aware noise exclusion",
+    "file": "noisehost.php",
+    "find": "class NoiseDup",
+    "at": "NoiseDup",
+    "request": "references",
+    "expect": {
+      "minCount": 1,
+      "notContains": [
+        "noisecopy"
+      ]
+    }
+  },
+  {
+    "id": "rename-exclude-gitignored",
+    "origin": "c33321d rename must not edit ignored copies",
+    "file": "noisehost.php",
+    "find": "class NoiseDup",
+    "at": "NoiseDup",
+    "request": "rename",
+    "newName": "NoiseDupRenamed",
+    "expect": {
+      "minCount": 1,
+      "notContains": [
+        "noisecopy"
+      ]
+    }
+  },
+  {
+    "id": "symbol-exclude-gitignored",
+    "origin": "c33321d class inventory honours .gitignore",
+    "file": "noisehost.php",
+    "find": "class NoiseDup",
+    "request": "workspaceSymbol",
+    "query": "NoiseDup",
+    "expect": {
+      "basenames": [
+        "noisehost.php"
+      ],
+      "notContains": [
+        "noisecopy"
+      ]
+    }
+  },
+  {
+    "id": "def-implements-iface",
+    "origin": "interface definition from implements clause",
+    "file": "iface.php",
+    "find": "class IfaceImpl implements IfaceFixture",
+    "at": "IfaceFixture",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "iface.php"
+      ],
+      "lineContains": "interface IfaceFixture"
+    }
+  },
+  {
+    "id": "hover-iface-method-decl",
+    "origin": "interface method declaration hover",
+    "file": "iface.php",
+    "find": "public function contract\\(\\);",
+    "at": "contract",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "Iface method prose"
+      ]
+    }
+  },
+  {
+    "id": "thisannot-hover-field",
+    "origin": "52c758c file-level @var $this annotation",
+    "file": "hookthis.php",
+    "find": "\\$this->probeField = 'x'",
+    "at": "probeField",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "probeField"
+      ]
+    }
+  },
+  {
+    "id": "thisannot-def-method",
+    "origin": "52c758c member definition through @var $this host class",
+    "file": "hookthis.php",
+    "find": "\\$this->probeMethod\\('y'\\)",
+    "at": "probeMethod",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "thisannot.php"
+      ],
+      "lineContains": "function probeMethod"
+    }
+  },
+  {
+    "id": "thisannot-completion",
+    "origin": "52c758c completion through @var $this host class",
+    "file": "hookthis.php",
+    "find": "\\$this->probeField",
+    "at": "->",
+    "cursor": "after",
+    "request": "completion",
+    "expect": {
+      "labels": [
+        "probeField",
+        "probeMethod"
+      ]
+    }
+  },
+  {
+    "id": "hover-inline-var-annotation",
+    "origin": "inline @var annotation drives local type",
+    "file": "annotated.php",
+    "find": "echo \\$annotDep->tagged\\(\\);",
+    "at": "annotDep",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "AnnotFixtureDep"
+      ]
+    }
+  },
+  {
+    "id": "def-inline-var-member",
+    "origin": "member definition through inline @var annotation",
+    "file": "annotated.php",
+    "find": "echo \\$annotDep->tagged\\(\\);",
+    "at": "tagged",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "annotated.php"
+      ],
+      "lineContains": "function tagged"
+    }
+  },
+  {
+    "id": "def-ns-use-fqn",
+    "origin": "namespaced use-import resolves to its file",
+    "file": "main.php",
+    "find": "use ZtRegress\\\\Dep\\\\FixtureDep;",
+    "at": "FixtureDep",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "dep.php"
+      ],
+      "lineContains": "class FixtureDep"
+    }
+  },
+  {
+    "id": "hover-ns-use-fqn",
+    "origin": "use-import hover shows the FQN",
+    "file": "main.php",
+    "find": "use ZtRegress\\\\Dep\\\\FixtureDep;",
+    "at": "FixtureDep",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "ZtRegress"
+      ]
+    }
+  },
+  {
+    "id": "hover-phpdoc-annotation-type",
+    "origin": "2ebd6bd comment suppression must exempt phpdoc annotation lines",
+    "file": "annotated.php",
+    "find": "@var AnnotFixtureDep \\$annotDep",
+    "at": "Dep",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "AnnotFixtureDep"
+      ]
+    }
+  },
+  {
+    "id": "hover-modelfactory-table",
+    "origin": "a5756d5 M('table') factory receiver typing",
+    "file": "factory.php",
+    "find": "M\\('fixture_order'\\)->formatName",
+    "at": "formatName",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "formatName"
+      ]
+    }
+  },
+  {
+    "id": "def-modelfactory-table",
+    "origin": "a5756d5 member of a table-resolved model class",
+    "file": "factory.php",
+    "find": "M\\('fixture_order'\\)->formatName",
+    "at": "formatName",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "factory.php"
+      ],
+      "lineContains": "public function formatName"
+    }
+  },
+  {
+    "id": "hover-modelfactory-class-colon",
+    "origin": "a5756d5 D('Class:table') explicit form",
+    "file": "factory.php",
+    "find": "D\\('FixtureOrder:fixture_order'\\)->formatName",
+    "at": "formatName",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "formatName"
+      ]
+    }
+  },
+  {
+    "id": "hover-modelfactory-inherited",
+    "origin": "a5756d5 ancestry walk through the factory receiver",
+    "file": "factory.php",
+    "find": "M\\('fixture_order'\\)->buildWhere",
+    "at": "buildWhere",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "buildWhere"
+      ]
+    }
+  },
+  {
+    "id": "def-modelfactory-inherited",
+    "origin": "a5756d5 inherited framework member jumps to its base class",
+    "file": "factory.php",
+    "find": "M\\('fixture_order'\\)->buildWhere",
+    "at": "buildWhere",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "thinkmodel.php"
+      ],
+      "lineContains": "public function buildWhere"
+    }
+  },
+  {
+    "id": "hover-modelfactory-field-segment",
+    "origin": "a5756d5 field segment between M(...) and the member",
+    "file": "factory.php",
+    "find": "M\\('fixture_order'\\)->sub->formatName",
+    "at": "formatName",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "formatName"
+      ]
+    }
+  },
+  {
+    "id": "completion-modelfactory-receiver",
+    "origin": "a5756d5 completion on a factory receiver",
+    "file": "factory.php",
+    "find": "return M\\('fixture_order'\\)->formatName",
+    "at": "->",
+    "request": "completion",
+    "cursor": "after",
+    "expect": {
+      "labels": [
+        "formatName",
+        "buildWhere"
+      ]
+    }
+  },
+  {
+    "id": "def-local-var-rebound",
+    "origin": "2026-09-02 go-to-definition of a plain local jumped to its value class",
+    "file": "hovervars.php",
+    "find": "if \\(!\\$this->store\\(\\$user\\)\\)",
+    "at": "user",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "hovervars.php"
+      ],
+      "lineContains": "$user = $this->makeUser($uid);"
+    }
+  },
+  {
+    "id": "def-local-var-outer-use",
+    "origin": "2026-09-02 plain local definition after the branch",
+    "file": "hovervars.php",
+    "find": "return \\$this->touch\\(\\$user\\)",
+    "at": "user",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "hovervars.php"
+      ],
+      "lineContains": "$user = $this->makeUser($uid);"
+    }
+  },
+  {
+    "id": "def-local-var-on-assignment",
+    "origin": "2026-09-02 definition on the assignment itself stays put",
+    "file": "hovervars.php",
+    "find": "\\$user = \\$this->makeUser\\(\\$uid\\)",
+    "at": "user",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "hovervars.php"
+      ],
+      "lineContains": "$user = $this->makeUser($uid);"
+    }
+  },
+  {
+    "id": "hover-local-var-in-call",
+    "origin": "local inside a call argument keeps the 局部变量 label",
+    "file": "hovervars.php",
+    "find": "if \\(!\\$this->store\\(\\$user\\)\\)",
+    "at": "user",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "局部变量"
+      ]
+    }
+  },
+  {
+    "id": "hover-local-type-owner-display",
+    "origin": "2026-09-02 hover leaked 'bufferN.php in MemoryFileSystem' as the type owner",
+    "file": "hovervars.php",
+    "find": "if \\(!\\$this->store\\(\\$user\\)\\)",
+    "at": "user",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "hovervars.php"
+      ],
+      "notContains": [
+        "MemoryFileSystem",
+        "buffer"
+      ]
+    }
+  },
+  {
+    "id": "hover-namesake-call-is-function",
+    "origin": "2026-09-02 cookie(...) hinted symfony class Cookie instead of the function",
+    "file": "namesake.php",
+    "find": "return cookie\\('think_template', \\$theme",
+    "at": "cookie",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "全局函数",
+        "Set or read a cookie"
+      ],
+      "notContains": [
+        "Cookie object value holder"
+      ]
+    }
+  },
+  {
+    "id": "def-namesake-call-is-function",
+    "origin": "2026-09-02 same call site jumped to the class declaration",
+    "file": "namesake.php",
+    "find": "return cookie\\('think_template', \\$theme",
+    "at": "cookie",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "namesake.php"
+      ],
+      "lineContains": "function cookie("
+    }
+  },
+  {
+    "id": "hover-namesake-spaced-call",
+    "origin": "2026-09-02 whitespace before the call paren is still a call",
+    "file": "namesake.php",
+    "find": "return cookie \\('think_template', \\$n",
+    "at": "cookie",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "全局函数"
+      ]
+    }
+  },
+  {
+    "id": "hover-namesake-decl-name",
+    "origin": "2026-09-02 the name in a function declaration is the function",
+    "file": "namesake.php",
+    "find": "\\bfunction cookie\\(\\$name",
+    "at": "cookie",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "全局函数"
+      ]
+    }
+  },
+  {
+    "id": "hover-namesake-new-is-class",
+    "origin": "2026-09-02 new Cookie() must stay the class after the reorder",
+    "file": "namesake.php",
+    "find": "\\$c = new Cookie\\(\\)",
+    "at": "Cookie",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "Cookie object value holder"
+      ],
+      "notContains": [
+        "全局函数"
+      ]
+    }
+  },
+  {
+    "id": "def-namesake-new-is-class",
+    "origin": "2026-09-02 constructor jumps to the class declaration",
+    "file": "namesake.php",
+    "find": "\\$c = new Cookie\\(\\)",
+    "at": "Cookie",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "namesake.php"
+      ],
+      "lineContains": "class Cookie"
+    }
+  },
+  {
+    "id": "hover-namesake-static-call-is-class",
+    "origin": "2026-09-02 lower-case class name before :: stays the class",
+    "file": "namesake.php",
+    "find": "return cookie::create\\('b'",
+    "at": "cookie",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "Cookie object value holder"
+      ]
+    }
+  },
+  {
+    "id": "hover-namesake-static-member",
+    "origin": "2026-09-02 the static member keeps its own docblock",
+    "file": "namesake.php",
+    "find": "return Cookie::create\\('a'",
+    "at": "create",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "Build a cookie instance"
+      ]
+    }
+  },
+  {
+    "id": "hover-namesake-typehint-is-class",
+    "origin": "2026-09-02 a parameter type is the class",
+    "file": "namesake.php",
+    "find": "public function save\\(Cookie \\$c\\)",
+    "at": "Cookie",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "Cookie object value holder"
+      ],
+      "notContains": [
+        "全局函数"
+      ]
+    }
+  },
+  {
+    "id": "hover-namesake-builtin-call",
+    "origin": "2026-09-02 builtin functions at call sites keep function hints",
+    "file": "namesake.php",
+    "find": "return array_map\\('strval'",
+    "at": "array_map",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "内置函数"
+      ]
+    }
+  },
+  {
+    "id": "hover-multiline-phpdoc-annotation-type",
+    "origin": "positive control for multi-line @var blocks after the EOL fix",
+    "file": "annotated.php",
+    "find": "@var AnnotFixtureDep \\$eolProp",
+    "at": "AnnotFixtureDep",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "AnnotFixtureDep"
+      ]
+    }
+  },
+  {
+    "id": "hover-plain-comment-eol",
+    "origin": "2026-09-02 same inverted range for a comment line without any tag",
+    "file": "annotated.php",
+    "find": "prose ending the line without any tag",
+    "at": "tag",
+    "cursor": "after",
+    "request": "hover",
+    "expect": {
+      "absent": true
+    }
+  },
+  {
+    "id": "hover-phpdoc-annotation-eol",
+    "origin": "2026-09-02 cngoods api.php hover at end of a @var line: Range [2680, 2679)",
+    "file": "annotated.php",
+    "find": "@var AnnotFixtureDep \\$eolProp",
+    "at": "$eolProp",
+    "cursor": "after",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "AnnotFixtureDep",
+        "class property"
+      ],
+      "notContains": [
+        "局部变量"
+      ]
+    }
+  },
+  {
+    "id": "def-phpdoc-annotation-eol",
+    "origin": "2026-09-02 definition shares ctxOf, same crash",
+    "file": "annotated.php",
+    "find": "@var AnnotFixtureDep \\$eolProp",
+    "at": "$eolProp",
+    "cursor": "after",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "annotated.php"
+      ]
+    }
+  },
+  {
+    "id": "hover-phpdoc-var-token-property-label",
+    "origin": "2026-09-02 a property's own @var token was labelled 局部变量 (and crashed at EOL)",
+    "file": "annotated.php",
+    "find": "@var AnnotFixtureDep \\$eolProp",
+    "at": "$eolProp",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "class property",
+        "AnnotFixtureDep",
+        "AnnotEolHost"
+      ],
+      "notContains": [
+        "局部变量"
+      ]
+    }
+  },
+  {
+    "id": "def-phpdoc-var-token-property",
+    "origin": "2026-09-02 that token's definition must land on the declaration line",
+    "file": "annotated.php",
+    "find": "@var AnnotFixtureDep \\$eolProp",
+    "at": "$eolProp",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "annotated.php"
+      ],
+      "lineContains": "private $eolProp;"
+    }
+  },
+  {
+    "id": "hover-phpdoc-var-token-file-scope",
+    "origin": "2026-09-02 the by-name property path must not leak into file scope",
+    "file": "annotated.php",
+    "find": "@var AnnotFixtureDep \\$annotDep",
+    "at": "$annotDep",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "局部变量"
+      ],
+      "notContains": [
+        "class property"
+      ]
+    }
+  },
+  {
+    "id": "hover-bigblob-assignment-scan",
+    "origin": "2026-09-02 install.php:21 hover died with StackOverflowError on a 14k blob",
+    "file": "bigblob.php",
+    "find": "echo \\$res;",
+    "at": "res",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "局部变量",
+        "fixture_blob_source"
+      ],
+      "notContains": [
+        "StackOverflow",
+        "iVBORw0"
+      ]
+    }
+  },
+  {
+    "id": "def-bigblob-binding",
+    "origin": "2026-09-02 same scan feeds definition; must land on the nearest binding",
+    "file": "bigblob.php",
+    "find": "echo \\$res;",
+    "at": "res",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "bigblob.php"
+      ],
+      "lineContains": "$res = fixture_blob_source();"
+    }
+  },
+  {
+    "id": "hover-bigblob-nested-arg",
+    "origin": "2026-09-02 the long RHS then reaches the nested-argument chain pattern",
+    "file": "bigblob.php",
+    "find": "return strlen\\(\\$html\\);",
+    "at": "html",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "局部变量",
+        "$html"
+      ],
+      "notContains": [
+        "StackOverflow"
+      ]
+    }
+  },
+  {
+    "id": "def-bigblob-nested-arg",
+    "origin": "2026-09-02 definition walks the same assignment",
+    "file": "bigblob.php",
+    "find": "return strlen\\(\\$html\\);",
+    "at": "html",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "bigblob.php"
+      ],
+      "lineContains": "$html = $this->render('"
+    }
+  },
+  {
+    "id": "hover-short-arg-control",
+    "origin": "control for the case above: what the same shape infers without a blob",
+    "file": "bigblob.php",
+    "find": "return strlen\\(\\$mini\\);",
+    "at": "mini",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "局部变量",
+        "$mini"
+      ],
+      "notContains": [
+        "StackOverflow"
+      ]
+    }
+  },
+  {
+    "id": "hover-bigblob-in-function",
+    "origin": "2026-09-02 same-scope assignments must still be found inside the function",
+    "file": "bigblob.php",
+    "find": "return \\$res;",
+    "at": "res",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "局部变量",
+        "array("
+      ],
+      "notContains": [
+        "StackOverflow"
+      ]
+    }
+  },
+  {
+    "id": "def-bigblob-tail-binding",
+    "origin": "2026-09-02 the definition scan has the same file-scope leak",
+    "file": "bigblob.php",
+    "find": "echo \\$res; // tail",
+    "at": "res",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "bigblob.php"
+      ],
+      "lineContains": "$res = 'file scope tail';"
+    }
+  },
+  {
+    "id": "hover-bigblob-tail-binding",
+    "origin": "2026-09-02 and hover must agree with it on the same scope",
+    "file": "bigblob.php",
+    "find": "echo \\$res; // tail",
+    "at": "res",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "局部变量",
+        "file scope tail"
+      ],
+      "notContains": [
+        "iVBORw0"
+      ]
+    }
+  },
+  {
+    "id": "hover-callfn-method-annotation",
+    "origin": "2026-09-02 load()->classs('wesession') in cngoods api.php had no hint",
+    "file": "factory.php",
+    "find": "return fixture_kernel\\(\\)->classs\\('wesession'\\);",
+    "at": "classs",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "classs",
+        "FixtureLoader"
+      ],
+      "notContains": [
+        "FixtureOrder"
+      ]
+    }
+  },
+  {
+    "id": "def-callfn-method-annotation",
+    "origin": "2026-09-02 same receiver shape drives definition",
+    "file": "factory.php",
+    "find": "return fixture_kernel\\(\\)->classs\\('wesession'\\);",
+    "at": "classs",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "factory.php"
+      ],
+      "lineContains": "@method bool classs($name)"
+    }
+  },
+  {
+    "id": "sig-callfn-member-param",
+    "origin": "2026-09-02 typing the argument of classs() showed no signature either",
+    "file": "factory.php",
+    "find": "return fixture_kernel\\(\\)->classs\\('wesession'\\);",
+    "at": "wesession",
+    "request": "signatureHelp",
+    "expect": {
+      "contains": [
+        "classs($name)"
+      ]
+    }
+  },
+  {
+    "id": "hover-callfn-real-method",
+    "origin": "declared function return, method declared for real (not @method)",
+    "file": "factory.php",
+    "find": "return fixture_kernel\\(\\)->ready\\(\\);",
+    "at": "ready",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "ready",
+        "FixtureLoader"
+      ]
+    }
+  },
+  {
+    "id": "hover-callfn-field-segment",
+    "origin": "segments between the function call and the member must be walked",
+    "file": "factory.php",
+    "find": "return fixture_kernel\\(\\)->bridge->ping\\('x'\\);",
+    "at": "ping",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "ping",
+        "FixtureBridge"
+      ]
+    }
+  },
+  {
+    "id": "hover-callfn-this-chain-control",
+    "origin": "control: $this->kernel()->member was already a $this chain, must stay so",
+    "file": "factory.php",
+    "find": "return \\$this->kernel\\(\\)->classs\\('wesession'\\);",
+    "at": "classs",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "classs",
+        "FixtureLoader"
+      ]
+    }
+  },
+  {
+    "id": "hover-callfn-unknown-function",
+    "origin": "guard: an unresolvable function receiver must stay silent, not guess",
+    "file": "factory.php",
+    "find": "return fixture_nope\\(\\)->ping\\('z'\\);",
+    "at": "ping",
+    "request": "hover",
+    "expect": {
+      "absent": true
+    }
+  },
+  {
+    "id": "hover-callfn-undeclared-return",
+    "origin": "no @return on the factory: NetBeans infers `return new X` from the body",
+    "find": "return fixture_untyped\\(\\)->ping\\('y'\\);",
+    "file": "factory.php",
+    "at": "ping",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "ping",
+        "FixtureBridge"
+      ]
+    }
+  },
+  {
+    "id": "completion-callfn-receiver",
+    "origin": "2026-09-02 the receiver must also drive member completion",
+    "file": "factory.php",
+    "find": "return fixture_kernel\\(\\)->classs\\('wesession'\\);",
+    "at": "->",
+    "cursor": "after",
+    "request": "completion",
+    "expect": {
+      "labels": [
+        "classs",
+        "ready",
+        "bridge"
+      ]
+    }
+  },
+  {
+    "id": "hover-dynprop-property",
+    "origin": "2026-09-02 positive control: an @property member hovers fine but had no case, which is how it got misread as broken; anchors are unique per line",
+    "file": "dynmember.php",
+    "find": "\\$got = \\$dto->code;",
+    "at": "code",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "property of",
+        "DynMemberDto",
+        "string"
+      ]
+    }
+  },
+  {
+    "id": "def-dynprop-property-read",
+    "origin": "2026-09-02 definition of a @property-read member lands on the annotation line",
+    "file": "dynmember.php",
+    "find": "\\$total = \\$dto->count;",
+    "at": "count",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "dynmember.php"
+      ],
+      "lineContains": "@property-read int $count"
+    }
+  },
+  {
+    "id": "hover-localvar-fn-return",
+    "origin": "2026-09-02 `$dto = dyn_member_dto()` inferred no type at all despite the declared @return",
+    "file": "dynmember.php",
+    "find": "\\$dto = dyn_member_dto\\(\\);",
+    "at": "dto",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "DynMemberDto"
+      ]
+    }
+  },
+  {
+    "id": "typedef-localvar-fn-return",
+    "origin": "the first typeDefinition case: type of the local is the class the factory returns",
+    "file": "dynmember.php",
+    "find": "\\$dto = dyn_member_dto\\(\\);",
+    "at": "dto",
+    "request": "typeDefinition",
+    "expect": {
+      "basenames": [
+        "dynmember.php"
+      ],
+      "lineContains": "class DynMemberDto"
+    }
+  },
+  {
+    "id": "completion-localvar-fn-return",
+    "origin": "members of the factory result must complete, not just hover",
+    "file": "dynmember.php",
+    "find": "\\$got = \\$dto->code;",
+    "at": "->",
+    "cursor": "after",
+    "request": "completion",
+    "expect": {
+      "labels": [
+        "code",
+        "count",
+        "meta"
+      ]
+    }
+  },
+  {
+    "id": "hover-dynprop-chain-segment",
+    "origin": "a @property type must drive the next segment of $dto->meta->label()",
+    "file": "dynmember.php",
+    "find": "return \\$dto->meta->label\\(\\);",
+    "at": "label",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "label"
+      ]
+    }
+  },
+  {
+    "id": "hover-localvar-untyped-fn",
+    "origin": "guard: a function declaring nothing must leave its local unknown",
+    "file": "dynmember.php",
+    "find": "\\$loose = dyn_member_loose\\(\\);",
+    "at": "loose",
+    "request": "hover",
+    "expect": {
+      "notContains": [
+        "DynMemberDto"
+      ]
+    }
+  },
+  {
+    "id": "hover-localvar-missing-fn",
+    "origin": "guard: an unknown function name must not resolve to a type either",
+    "file": "dynmember.php",
+    "find": "\\$ghost = dyn_member_absent\\(\\);",
+    "at": "ghost",
+    "request": "hover",
+    "expect": {
+      "notContains": [
+        "DynMemberDto"
+      ]
+    }
+  },
+  {
+    "id": "hover-dynprop-on-newed",
+    "origin": "the annotation path on its own: type from `new`, member from @property",
+    "file": "dynmember.php",
+    "find": "return \\$known->code;",
+    "at": "code",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "property of",
+        "DynMemberDto"
+      ]
+    }
+  },
+  {
+    "id": "hover-localvar-builtin-fn",
+    "origin": "guard: a PHP builtin call must not hand a class type to the local (builtins stay out of the project function index, scalar return names are filtered)",
+    "file": "dynmember.php",
+    "find": "\\$text = strtolower\\('A'\\);",
+    "at": "text",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "局部变量"
+      ],
+      "notContains": [
+        "类型由赋值推断",
+        "DynMemberDto"
+      ]
+    }
+  },
+  {
+    "id": "hover-localvar-keyword-return",
+    "origin": "guard: `@return void` must not be looked up as a class name -- `class Void` is legal PHP and really ships (vendor/Yop-Sdk/.../Model/Void.php), so the scalar return words have to be filtered before resolveClass",
+    "file": "dynmember.php",
+    "find": "\\$nothing = dyn_member_void\\(\\);",
+    "at": "nothing",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "局部变量"
+      ],
+      "notContains": [
+        "类型由赋值推断",
+        "Void"
+      ]
+    }
+  },
+  {
+    "id": "hover-staticfn-tagged",
+    "origin": "2026-09-03 `$leaf = StaticFnBase::make('k')` (the PolicyUtil::getPagingObj shape) inferred no type at all",
+    "file": "staticfn.php",
+    "find": "\\$leaf = StaticFnBase::make\\('k'\\);",
+    "at": "leaf",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "StaticFnLeaf"
+      ]
+    }
+  },
+  {
+    "id": "typedef-staticfn-tagged",
+    "origin": "typeDefinition of the local lands on the class the factory returns",
+    "file": "staticfn.php",
+    "find": "\\$leaf = StaticFnBase::make\\('k'\\);",
+    "at": "leaf",
+    "request": "typeDefinition",
+    "expect": {
+      "basenames": [
+        "staticfn.php"
+      ],
+      "lineContains": "class StaticFnLeaf"
+    }
+  },
+  {
+    "id": "completion-staticfn-member",
+    "origin": "members of the static factory result must complete",
+    "file": "staticfn.php",
+    "find": "return \\$leaf->label\\(\\);",
+    "at": "->",
+    "cursor": "after",
+    "request": "completion",
+    "expect": {
+      "labels": [
+        "label",
+        "name"
+      ]
+    }
+  },
+  {
+    "id": "def-staticfn-binding",
+    "origin": "definition of a local stays on its binding assignment (existing decision), not on the class",
+    "file": "staticfn.php",
+    "find": "\\$leaf = StaticFnBase::make\\('k'\\);",
+    "at": "leaf",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "staticfn.php"
+      ],
+      "lineContains": "leaf = StaticFnBase::make"
+    }
+  },
+  {
+    "id": "hover-staticfn-qualified",
+    "origin": "a leading backslash on the class name must not break the shape",
+    "file": "staticfn.php",
+    "find": "\\$named = \\\\StaticFnBase::make\\('k'\\);",
+    "at": "named",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "StaticFnLeaf"
+      ]
+    }
+  },
+  {
+    "id": "hover-staticfn-self",
+    "origin": "self:: resolves against the class holding the assignment",
+    "file": "staticfn.php",
+    "find": "\\$self = self::make\\('k'\\);",
+    "at": "self",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "StaticFnLeaf"
+      ]
+    }
+  },
+  {
+    "id": "hover-staticfn-parent",
+    "origin": "parent:: resolves against the superclass of the class holding the assignment",
+    "file": "staticfn.php",
+    "find": "\\$up = parent::make\\('k'\\);",
+    "at": "up",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "StaticFnLeaf"
+      ]
+    }
+  },
+  {
+    "id": "hover-staticfn-static-lsb",
+    "origin": "`@return self` must come back as the class the call was made through, and outrank the body's `return new StaticFnLeaf`",
+    "file": "staticfn.php",
+    "find": "\\$late = static::create\\(\\);",
+    "at": "late",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "StaticFnChild"
+      ],
+      "notContains": [
+        "StaticFnLeaf"
+      ]
+    }
+  },
+  {
+    "id": "hover-staticfn-untagged-body",
+    "origin": "no @return: the single `return new X` in the body is the only clue",
+    "file": "staticfn.php",
+    "find": "\\$bare = StaticFnBase::build\\(\\);",
+    "at": "bare",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "StaticFnLeaf"
+      ]
+    }
+  },
+  {
+    "id": "hover-staticfn-scalar-return",
+    "origin": "guard: a `@return array` factory must not hand its local a class type",
+    "file": "staticfn.php",
+    "find": "\\$rows = StaticFnBase::listOf\\('k'\\);",
+    "at": "rows",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "局部变量"
+      ],
+      "notContains": [
+        "类型由赋值推断",
+        "StaticFnLeaf"
+      ]
+    }
+  },
+  {
+    "id": "hover-staticfn-missing-method",
+    "origin": "guard: an unknown static method must stay silent, not guess",
+    "file": "staticfn.php",
+    "find": "\\$none = StaticFnBase::nopeSuchMethod\\('k'\\);",
+    "at": "none",
+    "request": "hover",
+    "expect": {
+      "notContains": [
+        "类型由赋值推断",
+        "StaticFnLeaf"
+      ]
+    }
+  },
+  {
+    "id": "hover-staticfn-constant",
+    "origin": "guard: `Class::CONST` without parentheses is not a call",
+    "file": "staticfn.php",
+    "find": "\\$const = StaticFnBase::MODE;",
+    "at": "const",
+    "request": "hover",
+    "expect": {
+      "notContains": [
+        "类型由赋值推断",
+        "StaticFnLeaf"
+      ]
+    }
+  },
+  {
+    "id": "refs-var-param-scope",
+    "origin": "2026-09-03 references of a parameter answered every same-named local in the workspace",
+    "file": "varscope.php",
+    "find": "public function sumItems\\(array \\$amount",
+    "at": "amount",
+    "request": "references",
+    "includeDeclaration": true,
+    "expect": {
+      "exactCount": 5,
+      "basenames": [
+        "varscope.php"
+      ],
+      "forbiddenBasename": [
+        "varscope2.php"
+      ]
+    }
+  },
+  {
+    "id": "refs-var-sibling-method",
+    "origin": "a same-named local in the next method of the same file is a different variable",
+    "file": "varscope.php",
+    "find": "\\$amount = \\[3, 4\\];",
+    "at": "amount",
+    "request": "references",
+    "includeDeclaration": true,
+    "expect": {
+      "exactCount": 2,
+      "basenames": [
+        "varscope.php"
+      ],
+      "forbiddenBasename": [
+        "varscope2.php"
+      ]
+    }
+  },
+  {
+    "id": "refs-var-local-not-global",
+    "origin": "a function-local $sharedVar must not join the file-scope one of the same name",
+    "file": "varscope.php",
+    "find": "\\$sharedVar = 99;",
+    "at": "sharedVar",
+    "request": "references",
+    "includeDeclaration": true,
+    "expect": {
+      "exactCount": 2,
+      "basenames": [
+        "varscope.php"
+      ]
+    }
+  },
+  {
+    "id": "rename-var-param-scope",
+    "origin": "rename of a parameter used to edit 69 files in aqb-service",
+    "file": "varscope.php",
+    "find": "public function sumItems\\(array \\$amount",
+    "at": "amount",
+    "request": "rename",
+    "newName": "sums",
+    "expect": {
+      "exactCount": 5,
+      "forbiddenBasename": [
+        "varscope2.php"
+      ]
+    }
+  },
+  {
+    "id": "refs-var-global-alias",
+    "origin": "`global $sharedVar` is the one PHP rule that crosses a body boundary",
+    "file": "varscope.php",
+    "find": "\\$sharedVar = 7;",
+    "at": "sharedVar",
+    "request": "references",
+    "includeDeclaration": true,
+    "expect": {
+      "exactCount": 6,
+      "basenames": [
+        "varscope.php"
+      ],
+      "anyLineContains": [
+        "global $sharedVar;"
+      ]
+    }
+  },
+  {
+    "id": "refs-prop-decl-loose",
+    "origin": "a property declaration is a member name: its references stay workspace-wide",
+    "file": "varscope.php",
+    "find": "public \\$memoKey = 'mk';",
+    "at": "memoKey",
+    "request": "references",
+    "includeDeclaration": true,
+    "expect": {
+      "exactCount": 3,
+      "anyLineContains": [
+        "$this->memoKey"
+      ]
+    }
+  },
+  {
+    "id": "hover-var-param-scope",
+    "origin": "the scoped scan must not cost the parameter its own hover",
+    "file": "varscope.php",
+    "find": "public function sumItems\\(array \\$amount",
+    "at": "amount",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "参数",
+        "sumItems()"
+      ]
+    }
+  },
+  {
+    "id": "def-loadmodel-convention-member",
+    "origin": "2026-09-05 loadModel('x') -> xModel was only proven against one checkout's fsnotify/control.php",
+    "file": "loadmodel.php",
+    "find": "\\$this->loadModel\\('lmarticle'\\)->createArticle\\(",
+    "at": "createArticle",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "loadmodel.php"
+      ],
+      "lineContains": "function createArticle"
+    }
+  },
+  {
+    "id": "hover-loadmodel-convention-member",
+    "origin": "the convention must type the receiver, not just answer the jump",
+    "file": "loadmodel.php",
+    "find": "\\$this->loadModel\\('lmarticle'\\)->dropArticle\\(",
+    "at": "dropArticle",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "dropArticle",
+        "lmarticleModel"
+      ]
+    }
+  },
+  {
+    "id": "completion-loadmodel-convention-chain",
+    "origin": "completion after the convention hop lists the model's members",
+    "file": "loadmodel.php",
+    "find": "\\$this->loadModel\\('lmarticle'\\)->dropArticle\\(",
+    "at": "loadModel('lmarticle')->",
+    "cursor": "after",
+    "request": "completion",
+    "expect": {
+      "labels": [
+        "createArticle",
+        "dropArticle"
+      ]
+    }
+  },
+  {
+    "id": "attr-hover-inline-class",
+    "origin": "153796e known gap: a same-line #[Attr] decl had no hover at all",
+    "file": "attrline.php",
+    "find": "#\\[AttrClassMarker.*class AttrInlineHost",
+    "at": "AttrInlineHost",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "attr inline class prose"
+      ]
+    }
+  },
+  {
+    "id": "attr-def-inline-class",
+    "origin": "153796e known gap: definition shares ctxOf, so the jump was dead too",
+    "file": "attrline.php",
+    "find": "#\\[AttrClassMarker.*class AttrInlineHost",
+    "at": "AttrInlineHost",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "attrline.php"
+      ],
+      "lineContains": "class AttrInlineHost"
+    }
+  },
+  {
+    "id": "attr-hover-inline-method-doc",
+    "origin": "153796e known gap: #[Attr] public function on one line lost the whole hint",
+    "file": "attrline.php",
+    "find": "#\\[AttrMethodMarker\\] public function attributedInline",
+    "at": "attributedInline",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "Attr inline method prose"
+      ]
+    }
+  },
+  {
+    "id": "attr-def-inline-member",
+    "origin": "153796e known gap: a call site on a same-line #[Attr] line could not be jumped to either",
+    "file": "attrline.php",
+    "find": "return \\$attrLineDep->attrTagged\\(\\)",
+    "at": "attrTagged",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "attrline.php"
+      ],
+      "lineContains": "function attrTagged"
+    }
+  },
+  {
+    "id": "attr-completion-inline-receiver",
+    "origin": "handleCompletion has no phpdoc exemption, so one-line attributes killed completion too",
+    "file": "attrline.php",
+    "find": "return \\$attrLineDep->attrTagged",
+    "at": "->",
+    "cursor": "after",
+    "request": "completion",
+    "expect": {
+      "labels": [
+        "attrTagged",
+        "attrInner"
+      ]
+    }
+  },
+  {
+    "id": "attr-hover-sameline-docblock",
+    "origin": "docblock, attribute group and declaration sharing a single line",
+    "file": "attrline.php",
+    "find": "/\\*\\* Attr tail method prose\\. \\*/ #\\[AttrTail\\] public function attributedTail",
+    "at": "attributedTail",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "Attr tail method prose"
+      ]
+    }
+  },
+  {
+    "id": "attr-hover-multiline-doc-guard",
+    "origin": "guards 153796e: separate-line attribute groups must keep working",
+    "file": "attrline.php",
+    "find": "public function attributedMulti",
+    "at": "attributedMulti",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "Attr multiline method prose"
+      ]
+    }
+  },
+  {
+    "id": "attr-hover-hash-comment-suppressed",
+    "origin": "negative control: a real # comment stays suppressed even after the #[ carve-out",
+    "file": "attrline.php",
+    "find": "\\$attrShadow->attrInner stays",
+    "at": "attrInner",
+    "request": "hover",
+    "expect": {
+      "absent": true
+    }
+  },
+  {
+    "id": "attr-hover-hash-regex-string-suppressed",
+    "origin": "most real `#[` hits are #-delimited preg patterns in strings: quote tracking must win over the attribute carve-out",
+    "file": "attrline.php",
+    "find": "preg_match\\(\"/\\^#\\[A-Z0",
+    "at": "A-Z0",
+    "request": "hover",
+    "expect": {
+      "absent": true
+    }
+  },
+  {
+    "id": "attr-hover-unclosed-group-suppressed",
+    "origin": "an unterminated #[ group degrades to a line comment, it must not leak code",
+    "file": "attrunclosed.php",
+    "find": "public function midBroken",
+    "at": "midBroken",
+    "request": "hover",
+    "expect": {
+      "absent": true
+    }
+  },
+  {
+    "id": "attr-hover-unclosed-after-guard",
+    "origin": "an unclosed #[ on one line must not poison later declarations",
+    "file": "attrunclosed.php",
+    "find": "public function afterBroken",
+    "at": "afterBroken",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "Attr after broken prose"
+      ]
+    },
+    "xfail": "NetBeans parser drops members after an unterminated #[ group (log: word extracted, resolveNameInScope=0), so the scanner is not the cause"
+  },
+  {
+    "id": "crlf-hover-class-doc",
+    "origin": "control for 41f8b9e: class summary on a CRLF file",
+    "file": "crlf.php",
+    "find": "class CrlfFixtureHost",
+    "at": "CrlfFixtureHost",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "crlf fixture class"
+      ]
+    }
+  },
+  {
+    "id": "crlf-def-class",
+    "origin": "control: goto-definition into a CRLF class",
+    "file": "crlfuse.php",
+    "find": "new CrlfFixtureBase\\(\\)",
+    "at": "CrlfFixtureBase",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "crlf.php"
+      ]
+    }
+  },
+  {
+    "id": "crlf-def-const",
+    "origin": "gap A: findConstantLocations never maps the index offset",
+    "file": "crlfuse.php",
+    "find": "return CRLF_FIXTURE_CONST",
+    "at": "CRLF_FIXTURE_CONST",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "crlf.php"
+      ],
+      "lineContains": "const CRLF_FIXTURE_CONST"
+    }
+  },
+  {
+    "id": "crlf-def-defined",
+    "origin": "gap A: define() shape of the same index field",
+    "file": "crlfuse.php",
+    "find": "return CRLF_FIXTURE_DEFINED",
+    "at": "CRLF_FIXTURE_DEFINED",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "crlf.php"
+      ],
+      "lineContains": "define('CRLF_FIXTURE_DEFINED'"
+    }
+  },
+  {
+    "id": "crlf-hover-const",
+    "origin": "gap A: constant hover quotes the definition line",
+    "file": "crlfuse.php",
+    "find": "return CRLF_FIXTURE_CONST",
+    "at": "CRLF_FIXTURE_CONST",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "CRLF_FIXTURE_CONST"
+      ]
+    }
+  },
+  {
+    "id": "crlf-impl-subclass",
+    "origin": "gap A: scanAllClasses offsets feed goto-implementation",
+    "file": "crlfuse.php",
+    "find": "new CrlfFixtureBase\\(\\)",
+    "at": "CrlfFixtureBase",
+    "request": "implementation",
+    "expect": {
+      "basenames": [
+        "crlf.php"
+      ],
+      "anyLineContains": [
+        "class CrlfFixtureChild"
+      ]
+    }
+  },
+  {
+    "id": "cronly-hover-class-doc",
+    "origin": "does the indexer also drop a lone CR? probes indexOffsetToRaw completeness",
+    "file": "cronly.php",
+    "find": "class CronlyFixtureHost",
+    "at": "CronlyFixtureHost",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "cronly fixture class"
+      ]
+    }
+  },
+  {
+    "id": "cronly-def-class",
+    "origin": "lone-CR goto-definition",
+    "file": "cronly.php",
+    "find": "class CronlyFixtureHost",
+    "at": "CronlyFixtureHost",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "cronly.php"
+      ]
+    }
+  },
+  {
+    "id": "crlf-lf-const-control",
+    "origin": "guard: mapping a constant offset must not break plain LF files",
+    "file": "lfconst.php",
+    "find": "return LF_FIXTURE_CONST",
+    "at": "LF_FIXTURE_CONST",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "lfconst.php"
+      ],
+      "lineContains": "const LF_FIXTURE_CONST"
+    }
+  },
+  {
+    "id": "semtok-hovervars-vocab",
+    "origin": "NB parity semanticTokens: keyword/class/function/variable/number/string/method; visibility is keyword not modifier; comments never emitted",
+    "file": "hovervars.php",
+    "find": "class VarsFixture",
+    "at": "VarsFixture",
+    "request": "semanticTokens",
+    "expect": {
+      "contains": [
+        "class:keyword",
+        "public:keyword",
+        "VarsFixture:class",
+        "getDeductCost:function",
+        "strlen:function",
+        "$levelId:variable",
+        "11:number",
+        "'scalar':string",
+        "makeUser:method"
+      ],
+      "notContains": [
+        ":modifier",
+        ":comment"
+      ],
+      "minCount": 20
+    }
+  },
+  {
+    "id": "semtok-factory-qual",
+    "origin": "NB parity semanticTokens: qualified name typed as class, ->m( method, bare call function",
+    "file": "factory.php",
+    "find": "class FixtureOrder",
+    "at": "FixtureOrder",
+    "request": "semanticTokens",
+    "expect": {
+      "contains": [
+        "FixtureOrder:class",
+        "\\Think\\Model:class",
+        "formatName:method",
+        "strtoupper:function"
+      ],
+      "notContains": [
+        ":comment"
+      ],
+      "minCount": 10
+    }
+  },
+  {
+    "id": "prereq-rename-method",
+    "origin": "prepareRename yields range+placeholder for a method name",
+    "file": "hovervars.php",
+    "find": "public function getDeductCost",
+    "at": "getDeductCost",
+    "request": "prepareRename",
+    "expect": {
+      "contains": [
+        "getDeductCost"
+      ],
+      "nonEmpty": true
+    }
+  },
+  {
+    "id": "prereq-rename-var",
+    "origin": "NB parity prepareRename: a local binds its name without the sigil",
+    "file": "hovervars.php",
+    "find": "\\$levelId = self::FIX_CONST",
+    "at": "levelId",
+    "request": "prepareRename",
+    "expect": {
+      "contains": [
+        "levelId"
+      ],
+      "nonEmpty": true
+    }
+  },
+  {
+    "id": "prereq-rename-reserved",
+    "origin": "NB parity prepareRename: bare reserved words are refused",
+    "file": "hovervars.php",
+    "find": "public function getDeductCost",
+    "at": "public",
+    "request": "prepareRename",
+    "expect": {
+      "absent": true
+    }
+  },
+  {
+    "id": "diag-attrunclosed-error",
+    "origin": "NB parity diagnostics: a broken document yields severity=Error source=php-parser",
+    "file": "attrunclosed.php",
+    "find": "midBroken",
+    "at": "midBroken",
+    "request": "diagnostics",
+    "expect": {
+      "minCount": 1,
+      "contains": [
+        "sev=1",
+        "src=php-parser"
+      ]
+    }
+  },
+  {
+    "id": "diag-clean-zero",
+    "origin": "guard: a well-formed file yields no diagnostics",
+    "file": "main.php",
+    "find": "class FixtureMain",
+    "at": "FixtureMain",
+    "request": "diagnostics",
+    "expect": {
+      "exactCount": 0
+    }
+  },
+  {
+    "id": "hi-var-readwrite",
+    "origin": "go-only guard (NetBeans has no documentHighlight): a reassigned local yields write at the assignment and read at a usage",
+    "file": "hovervars.php",
+    "find": "\\$levelId = self::FIX_CONST",
+    "at": "levelId",
+    "request": "documentHighlight",
+    "expect": {
+      "contains": [
+        "$levelId:write",
+        "$levelId:read"
+      ],
+      "minCount": 2
+    }
+  },
+  {
+    "id": "typedef-new-local",
+    "origin": "typeDefinition of a local assigned `new C()` lands on class C",
+    "file": "factory.php",
+    "find": "\\$loader = new FixtureLoader\\(\\)",
+    "at": "loader",
+    "request": "typeDefinition",
+    "expect": {
+      "basenames": [
+        "factory.php"
+      ],
+      "lineContains": "class FixtureLoader"
+    }
+  },
+  {
+    "id": "typedef-typed-param",
+    "origin": "typeDefinition of a native-typed parameter lands on the parameter class",
+    "file": "main.php",
+    "find": "public function probe\\(FixtureDep \\$dep\\)",
+    "at": "dep",
+    "request": "typeDefinition",
+    "expect": {
+      "basenames": [
+        "dep.php"
+      ],
+      "lineContains": "class FixtureDep"
+    }
+  },
+  {
+    "id": "fold-hovervars-many",
+    "origin": "foldingRange wiring guard: a class with several multi-line members yields many region folds",
+    "file": "hovervars.php",
+    "find": "class VarsFixture",
+    "request": "foldingRange",
+    "expect": {
+      "contains": [
+        "region"
+      ],
+      "minCount": 6,
+      "nonEmpty": true
+    }
+  },
+  {
+    "id": "fold-dep-class-and-method",
+    "origin": "foldingRange structural truth: one class block + one method block = exactly 2 folds",
+    "file": "dep.php",
+    "find": "class FixtureDep",
+    "request": "foldingRange",
+    "expect": {
+      "contains": [
+        "region"
+      ],
+      "exactCount": 2
+    }
+  },
+  {
+    "id": "fold-dynmember-blocks",
+    "origin": "foldingRange on a file of empty + method-bearing classes",
+    "file": "dynmember.php",
+    "find": "class DynMemberHost",
+    "request": "foldingRange",
+    "expect": {
+      "contains": [
+        "region"
+      ],
+      "minCount": 3
+    }
+  },
+  {
+    "id": "hover-fluent-returnthis-crossfile",
+    "origin": "2026-12-17 feedback: $sm->where(...)->getField lost hover; @return $this must resolve back to the receiver (NB PhpWorkspace.java:2392)",
+    "file": "fluentuse.php",
+    "find": "->where\\(\\['a' => 1\\]\\)->getField",
+    "at": "getField",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "method getField",
+        "SalesRow"
+      ]
+    }
+  },
+  {
+    "id": "def-fluent-returnthis-crossfile",
+    "origin": "2026-12-17 fluent chain definition after @return $this",
+    "file": "fluentuse.php",
+    "find": "->where\\(\\['a' => 1\\]\\)->getField",
+    "at": "getField",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "fluentuse.php"
+      ],
+      "lineContains": "public function getField"
+    }
+  },
+  {
+    "id": "completion-fluent-returnthis",
+    "origin": "2026-12-17 member completion past a @return $this hop",
+    "file": "fluentuse.php",
+    "find": "->where\\(\\['a' => 1\\]\\)->getField",
+    "at": "->",
+    "cursor": "after",
+    "request": "completion",
+    "expect": {
+      "labels": [
+        "getField"
+      ]
+    }
+  },
+  {
+    "id": "sig-fluent-returnthis",
+    "origin": "2026-12-17 signatureHelp inside the args of a post-$this member",
+    "file": "fluentuse.php",
+    "find": "->getField\\('agency_id', true\\)",
+    "at": "agency_id",
+    "request": "signatureHelp",
+    "expect": {
+      "contains": [
+        "getField"
+      ]
+    }
+  },
+  {
+    "id": "refs-member-typed-excludes-sibling",
+    "origin": "spec-typed-member-refs §5.1: references of a method must not merge a same-named method of an unrelated class",
+    "file": "typedref.php",
+    "find": "public function oneBySn\\(string \\$sn\\) \\{ return 'baseDecl'",
+    "at": "oneBySn",
+    "request": "references",
+    "expect": {
+      "contains": [
+        "m1",
+        "m3",
+        "s1",
+        "m4"
+      ],
+      "notContains": [
+        "m2",
+        "s2",
+        "otherDecl",
+        "remoteCall",
+        "deadBlock"
+      ]
+    }
+  },
+  {
+    "id": "refs-member-typed-from-callsite",
+    "origin": "same filter when the query starts at a call site rather than the declaration",
+    "file": "typedref.php",
+    "find": "\\$b->oneBySn\\('m1'\\)",
+    "at": "oneBySn",
+    "request": "references",
+    "expect": {
+      "contains": [
+        "baseDecl",
+        "m1",
+        "m3",
+        "remoteViaFn"
+      ],
+      "notContains": [
+        "m2",
+        "s2",
+        "otherDecl",
+        "remoteCall"
+      ]
+    }
+  },
+  {
+    "id": "refs-member-typed-includes-subclass",
+    "origin": "a subclass call site belongs to the inherited method's references",
+    "file": "typedref.php",
+    "find": "public function shared\\(\\) \\{ return 'baseSharedDecl'",
+    "at": "shared",
+    "request": "references",
+    "expect": {
+      "contains": [
+        "baseSharedDecl",
+        "subShared"
+      ],
+      "notContains": [
+        "otherShared",
+        "otherSharedDecl"
+      ]
+    }
+  },
+  {
+    "id": "refs-member-typed-failopen-unknown-receiver",
+    "origin": "an unresolvable receiver keeps its hit: precision must not buy itself with recall",
+    "file": "typedref.php",
+    "find": "public function oneBySn\\(string \\$sn\\) \\{ return 'baseDecl'",
+    "at": "oneBySn",
+    "request": "references",
+    "expect": {
+      "contains": [
+        "m4"
+      ]
+    }
+  },
+  {
+    "id": "refs-global-identifier-unchanged",
+    "origin": "NB parity: a class name keeps the whole-word reach (right reach for a global identifier)",
+    "file": "typedref.php",
+    "find": "class TypedBase",
+    "at": "TypedBase",
+    "request": "references",
+    "expect": {
+      "contains": [
+        "extends TypedBase",
+        "new TypedBase()",
+        "TypedBase::oneBySn"
+      ],
+      "minCount": 3
+    }
+  },
+  {
+    "id": "refs-dead-code-comment-block",
+    "origin": "round-2 defect: a position inside a /* */ block comment must answer nothing",
+    "file": "typedref.php",
+    "find": "\\* \\$this->base->oneBySn\\('deadBlock'\\)",
+    "at": "oneBySn",
+    "request": "references",
+    "expect": {
+      "absent": true
+    }
+  },
+  {
+    "id": "definition-dead-code-comment-block",
+    "origin": "same dead code, definition path",
+    "file": "typedref.php",
+    "find": "\\* \\$this->base->oneBySn\\('deadBlock'\\)",
+    "at": "oneBySn",
+    "request": "definition",
+    "expect": {
+      "absent": true
+    }
+  },
+  {
+    "id": "hover-dead-code-comment-block",
+    "origin": "same dead code, hover path",
+    "file": "typedref.php",
+    "find": "\\* \\$this->base->oneBySn\\('deadBlock'\\)",
+    "at": "oneBySn",
+    "request": "hover",
+    "expect": {
+      "absent": true
+    }
+  },
+  {
+    "id": "hover-docblock-still-works",
+    "origin": "the docblock exemption of the inert gate: @var in /** */ stays hoverable",
+    "file": "typedref.php",
+    "find": "@var TypedBase \\$annot",
+    "at": "$annot",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "TypedBase"
+      ]
+    }
+  },
+  {
+    "id": "refs-keyword-position-empty",
+    "origin": "round-2 defect: a cursor on a keyword used to return every `function` in the workspace",
+    "file": "typedref.php",
+    "find": "public function callSites\\(\\)",
+    "at": "function",
+    "request": "references",
+    "expect": {
+      "absent": true
+    }
+  },
+  {
+    "id": "refs-magic-class-constant-empty",
+    "origin": "`Foo::class` is a magic constant: the word `class` on a member position must not be looked up as a symbol",
+    "file": "typedref3.php",
+    "find": "return \\[T3Base::class, \\$b->buildSn\\(3\\)\\]",
+    "at": "class",
+    "request": "references",
+    "expect": {
+      "absent": true
+    }
+  },
+  {
+    "id": "refs-member-typed-array-arrow",
+    "origin": "spec §3.5: an array-key arrow must not break the receiver chain ('sn' => $o->m())",
+    "file": "typedref3.php",
+    "find": "public function buildSn\\(\\$uid\\) \\{ return 'baseSn'",
+    "at": "buildSn",
+    "request": "references",
+    "expect": {
+      "contains": [
+        "$b->buildSn(3)"
+      ],
+      "notContains": [
+        "$model->buildSn(4)",
+        "$this->buildSn(5)",
+        "$model->buildSn(1)",
+        "$this->buildSn(2)"
+      ]
+    }
+  },
+  {
+    "id": "def-paren-wrapped-receiver",
+    "origin": "spec-agent-protocol-extensions §3.6: ($v)->m() must resolve like $v->m() (legacy-cms PolicyLogic.php:2152)",
+    "file": "memberdisc.php",
+    "find": "return \\(\\$v\\)->mdProbeMember\\(1\\)",
+    "at": "mdProbeMember",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "memberdisc.php"
+      ],
+      "lineContains": "return 'base'"
+    }
+  },
+  {
+    "id": "def-double-paren-receiver",
+    "origin": "double wrapping (($s))->m() unwraps to the same receiver class",
+    "file": "memberdisc.php",
+    "find": "return \\(\\(\\$s\\)\\)->mdProbeMember\\(2\\)",
+    "at": "mdProbeMember",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "memberdisc.php"
+      ],
+      "lineContains": "return 'base'"
+    }
+  },
+  {
+    "id": "refs-paren-wrapped-family",
+    "origin": "a wrapped receiver must be typed, not fail-open: sibling-class call stays out of MDBase::mdProbeMember refs",
+    "file": "memberdisc.php",
+    "find": "public function mdProbeMember\\(\\$x\\) \\{ return 'base'",
+    "at": "mdProbeMember",
+    "request": "references",
+    "expect": {
+      "contains": [
+        "($v)->mdProbeMember(1)",
+        "$b->mdProbeMember(3)",
+        "($c)->mdProbeMember(5)",
+        "(new MDBase())->mdProbeMember(6)"
+      ],
+      "notContains": [
+        "($o)->mdProbeMember(4)"
+      ]
+    }
+  },
+  {
+    "id": "members-name-lookup-first-party",
+    "origin": "spec-agent-protocol-extensions §3.1/§3.4: a member name is discoverable, scope=first hides the vendor declaration",
+    "file": "memberdisc.php",
+    "find": "class MDBase",
+    "request": "members",
+    "params": {
+      "name": "mdProbeMember",
+      "scope": "first"
+    },
+    "expect": {
+      "contains": [
+        "MDBase::mdProbeMember",
+        "MDSibling::mdProbeMember",
+        "first=true"
+      ],
+      "notContains": [
+        "first=false",
+        "MDVendorOrder"
+      ],
+      "exactCount": 2
+    }
+  },
+  {
+    "id": "members-dependency-flagged",
+    "origin": "§3.4 path-segment rule: vendor/memberdep.php is dependency domain, flagged not dropped",
+    "file": "memberdisc.php",
+    "find": "class MDBase",
+    "request": "members",
+    "params": {
+      "name": "mdProbeMember"
+    },
+    "expect": {
+      "contains": [
+        "MDVendorOrder::mdProbeMember",
+        "first=false"
+      ],
+      "exactCount": 3
+    }
+  },
+  {
+    "id": "members-with-refs-family-only",
+    "origin": "§3.1 withRefs reuses typed-member-refs: family call sites in, sibling sites out",
+    "file": "memberdisc.php",
+    "find": "class MDBase",
+    "request": "members",
+    "params": {
+      "name": "mdProbeMember",
+      "host": "MDBase",
+      "withRefs": true
+    },
+    "expect": {
+      "contains": [
+        "MDBase::mdProbeMember",
+        "  ref memberdisc.php:26",
+        "  ref memberdisc.php:50",
+        "  ref memberdisc.php:56",
+        "refs=6"
+      ],
+      "notContains": [
+        "  ref memberdisc.php:44",
+        "  ref memberdisc.php:17",
+        "MDSibling::mdProbeMember",
+        "  ref memberdep.php"
+      ],
+      "exactCount": 1
+    }
+  },
+  {
+    "id": "members-host-shortname-union",
+    "origin": "§3.8 R1: a short host name covers every class with that short name, not one random pick",
+    "file": "memberhost1.php",
+    "find": "class MDdup",
+    "request": "members",
+    "params": {
+      "name": "mdHostProbe",
+      "host": "MDdup"
+    },
+    "expect": {
+      "contains": [
+        "HostOne",
+        "HostTwo"
+      ],
+      "exactCount": 2
+    }
+  },
+  {
+    "id": "members-host-qualified-exact",
+    "origin": "§3.8 R1: a namespaced host must not fall back to short-name matching",
+    "file": "memberhost1.php",
+    "find": "class MDdup",
+    "request": "members",
+    "params": {
+      "name": "mdHostProbe",
+      "host": "Acme\\HostOne\\MDdup"
+    },
+    "expect": {
+      "contains": [
+        "HostOne\\MDdup::mdHostProbe"
+      ],
+      "notContains": [
+        "HostTwo"
+      ],
+      "exactCount": 1
+    }
+  },
+  {
+    "id": "members-truncated-counted",
+    "origin": "§3.5: truncation is visible in the response, never silent",
+    "file": "memberdisc.php",
+    "find": "class MDBase",
+    "request": "members",
+    "params": {
+      "name": "mdProbeMember",
+      "limit": 1
+    },
+    "expect": {
+      "contains": [
+        "total=3",
+        "truncated=true"
+      ],
+      "exactCount": 1
+    }
+  },
+  {
+    "id": "ws-symbol-still-class-only",
+    "origin": "parity guard: the new members exit must not widen workspace/symbol (NB PhpLspServer.java:2866 classes+functions only)",
+    "file": "memberdisc.php",
+    "find": "class MDBase",
+    "request": "workspaceSymbol",
+    "query": "mdProbeMember",
+    "expect": {
+      "absent": true
+    }
+  },
+  {
+    "id": "refs-location-has-basis",
+    "origin": "spec-agent-protocol-extensions §5.1: every references Location carries the branch that kept it",
+    "file": "memberdisc.php",
+    "find": "public function mdProbeMember\\(\\$x\\) \\{ return 'base'",
+    "at": "mdProbeMember",
+    "request": "references",
+    "expect": {
+      "contains": [
+        "public function mdProbeMember($x) { return 'base'; } basis=anchor",
+        "return ($v)->mdProbeMember(1); basis=typed",
+        "return $b->mdProbeMember(3); basis=typed",
+        "return (new MDBase())->mdProbeMember(6); basis=typed",
+        "return ($c)->mdProbeMember(5); basis=family"
+      ],
+      "notContains": [
+        "basis=fail-open",
+        "basis=whole-word"
+      ]
+    }
+  },
+  {
+    "id": "refs-location-basis-failopen",
+    "origin": "§3.2.1 口径②: an untyped receiver must say fail-open instead of omitting the key",
+    "file": "typedref.php",
+    "find": "public function oneBySn\\(string \\$sn\\) \\{ return 'baseDecl'",
+    "at": "oneBySn",
+    "request": "references",
+    "expect": {
+      "contains": [
+        "public function oneBySn(string $sn) { return 'baseDecl'; } basis=anchor",
+        "$b->oneBySn('m1'); basis=typed",
+        "$this->base->oneBySn('m3'); basis=typed",
+        "TypedBase::oneBySn('s1'); basis=typed",
+        "$u->oneBySn('m4'); basis=fail-open"
+      ],
+      "notContains": [
+        "basis=whole-word"
+      ]
+    }
+  },
+  {
+    "id": "refs-location-basis-wholeword",
+    "origin": "§3.2.1 whole-word (c): a global identifier never enters the typed filter but still gets accounted",
+    "file": "typedref.php",
+    "find": "class TypedBase",
+    "at": "TypedBase",
+    "request": "references",
+    "expect": {
+      "contains": [
+        "class TypedBase basis=whole-word",
+        "class TypedSub extends TypedBase basis=whole-word",
+        "$b = new TypedBase(); basis=whole-word",
+        "TypedBase::oneBySn('s1'); basis=whole-word"
+      ],
+      "notContains": [
+        "basis=typed",
+        "basis=family",
+        "basis=anchor"
+      ]
+    }
+  },
+  {
+    "id": "hover-trace-decl-vs-receiver",
+    "origin": "§3.2 承载位表: qualified decl host vs receiver is a bit markdown omits (MagicChild reaches MagicBase::__call)",
+    "file": "newchain.php",
+    "find": "\\)\\)->getByName\\('a'\\)",
+    "at": "getByName",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "__call",
+        "#decl=ZtRegress\\Chain\\MagicBase#recv=ZtRegress\\Chain\\MagicChild"
+      ]
+    }
+  },
+  {
+    "id": "refs-selfrec-cycle-terminates",
+    "origin": "spec-chain-recursion-guard §5: 自指/环形赋值曾烧出 430 万帧栈溢出打死 server；守卫后必须返回且如实报 fail-open",
+    "file": "selfrec.php",
+    "find": "public function fetchAll\\(\\$k\\)",
+    "at": "fetchAll",
+    "request": "references",
+    "expect": {
+      "contains": [
+        "public function fetchAll($k) { return $this; } basis=anchor",
+        "$comments = $comments->fetchAll('id'); basis=fail-open",
+        "$beta = $alpha->fetchAll('b'); basis=fail-open"
+      ],
+      "notContains": [
+        "basis=typed",
+        "basis=family",
+        "basis=whole-word"
+      ]
+    }
+  },
+  {
+    "id": "table-exit-declaring-class",
+    "origin": "spec-table-ownership-index §5.2: $tableName/$trueTableName 字面量在索引期落地；一次查询同时钉住两个字段都提取了，via 告楚命中的是哪个",
+    "file": "tableown.php",
+    "find": "class ZtTableBase",
+    "request": "table",
+    "params": {
+      "table": "zt_own_base"
+    },
+    "expect": {
+      "contains": [
+        "ZtTableBase",
+        "via=tableName",
+        "tableName=zt_own_base",
+        "trueTableName=cmf_zt_own_base"
+      ],
+      "exactCount": 1
+    }
+  },
+  {
+    "id": "table-exit-1n-collision",
+    "origin": "§1.3/§2.2: 1:N 是正常返回不是错误（legacy-cms auth_group_access 同形）；实现写成单值 map / 命中即停就红",
+    "file": "tableown.php",
+    "find": "class ZtTableBase",
+    "request": "table",
+    "params": {
+      "table": "zt_own_dup"
+    },
+    "expect": {
+      "contains": [
+        "ZtTableDupA",
+        "ZtTableDupB"
+      ],
+      "exactCount": 2
+    }
+  },
+  {
+    "id": "table-name-prop-not-indexed",
+    "origin": "§1.2 Agency 反例的断言形式：$name 不是表名，收进索引＝把名字变形当归属",
+    "file": "tableown.php",
+    "find": "class ZtTableBase",
+    "request": "table",
+    "params": {
+      "table": "zt_own_nameonly"
+    },
+    "expect": {
+      "absent": true
+    }
+  },
+  {
+    "id": "table-local-var-not-indexed",
+    "origin": "§1.4 禅道形状：方法体局部赋值与注释行不得产生归属条目；提取只走 AST 成员循环。非空前提（contains ZtTableBase）与否定断言在同一条里，不给恒真空闲",
+    "file": "tableown.php",
+    "find": "class ZtTableBase",
+    "request": "table",
+    "params": {
+      "table": "zt_own_base"
+    },
+    "expect": {
+      "contains": [
+        "ZtTableBase"
+      ],
+      "notContains": [
+        "zt_own_local",
+        "zt_own_commented"
+      ],
+      "exactCount": 1
+    }
+  },
+  {
+    "id": "table-exit-empty-returns-absent",
+    "origin": "§6 N5 采纳项：table:\"\" 必须回空集，不能把全部未声明类当候选——空串过滤可断言的那一半在查询短路",
+    "file": "tableown.php",
+    "find": "class ZtTableBase",
+    "request": "table",
+    "params": {
+      "table": ""
+    },
+    "expect": {
+      "absent": true
+    }
+  },
+  {
+    "id": "refs-scope-all-baseline",
+    "origin": "spec-request-side-filters §5.2：不带 _phpls 的对照面——默认全量，vendor 调用点必须在结果里（任何『默认也过滤』的改动先把它打红）",
+    "file": "memberscope.php",
+    "find": "public function mdScopeProbe\\(\\$x\\)",
+    "at": "mdScopeProbe",
+    "request": "references",
+    "expect": {
+      "exactCount": 3,
+      "basenames": [
+        "memberscope.php",
+        "memberscopedep.php"
+      ],
+      "anyLineContains": [
+        "return $v->mdScopeProbe(9);"
+      ]
+    }
+  },
+  {
+    "id": "refs-scope-first-drops-dependency",
+    "origin": "spec-request-side-filters §5.2：_phpls.scope=first 只删条目——vendor 调用点整条消失，一方声明+一方调用保留（未实现过滤 ⇒ 3≠2 直接红）",
+    "file": "memberscope.php",
+    "find": "public function mdScopeProbe\\(\\$x\\)",
+    "at": "mdScopeProbe",
+    "request": "references",
+    "params": {
+      "_phpls": {
+        "scope": "first"
+      }
+    },
+    "expect": {
+      "exactCount": 2,
+      "basenames": [
+        "memberscope.php",
+        "memberscopedep.php"
+      ],
+      "notContains": [
+        "mdScopeProbe(9)"
+      ],
+      "forbiddenBasename": [
+        "memberscopedep.php"
+      ],
+      "anyLineContains": [
+        "return $h->mdScopeProbe(7);"
+      ]
+    }
+  },
+  {
+    "id": "refs-scope-unknown-value-ignored",
+    "origin": "spec-request-side-filters §2.1 收窄 2/§2.4：未知取值 First 区分大小写地按没带处理，结果与 baseline 逐字相同（大小写归一/别名表一进来就红）",
+    "file": "memberscope.php",
+    "find": "public function mdScopeProbe\\(\\$x\\)",
+    "at": "mdScopeProbe",
+    "request": "references",
+    "params": {
+      "_phpls": {
+        "scope": "First"
+      }
+    },
+    "expect": {
+      "exactCount": 3,
+      "basenames": [
+        "memberscope.php",
+        "memberscopedep.php"
+      ],
+      "anyLineContains": [
+        "return $v->mdScopeProbe(9);"
+      ]
+    }
+  },
+  {
+    "id": "rename-ignores-params-scope",
+    "origin": "spec-request-side-filters §1.3 红线：rename 绝不接受 scope 过滤——带 _phpls 仍是 3 处编辑且 vendor 文件在编辑面里（过滤塞进 collectRefs/collectRefsIn 立刻红）",
+    "file": "memberscope.php",
+    "find": "public function mdScopeProbe\\(\\$x\\)",
+    "at": "mdScopeProbe",
+    "request": "rename",
+    "newName": "mdScopeRenamed",
+    "params": {
+      "_phpls": {
+        "scope": "first"
+      }
+    },
+    "expect": {
+      "exactCount": 3,
+      "basenames": [
+        "memberscope.php",
+        "memberscopedep.php"
+      ],
+      "contains": [
+        "memberscopedep.php"
+      ]
+    }
+  },
+  {
+    "id": "hover-member-declared-in-file",
+    "origin": "spec-hover-nb-wording §5.2：NB 成员 hover 的 ', declared in <file>' 尾串（PhpLspServer.java:390/449/589/1011/1301 五挂载位）。锚点选 where：声明在 fluentthis.php:21 的 Fluent\\Query，接收者在 fluentuse.php:8 的 Fluent\\SalesRow（§2.4 修正二的同文件核对结论）",
+    "file": "fluentuse.php",
+    "find": "\\$sm->where\\(",
+    "at": "where",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        ", declared in fluentthis.php"
+      ]
+    }
+  },
+  {
+    "id": "hover-decl-vs-receiver-file",
+    "origin": "spec-hover-nb-wording §2.4-c：尾串必须取 r.Decl.URI（声明文件），不是基线链式路径 :1011+:1104 的接收者文件。照抄基线取法 ⇒ notContains 红",
+    "file": "fluentuse.php",
+    "find": "\\$sm->where\\(",
+    "at": "where",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "#recv=Fluent\\SalesRow",
+        ", declared in fluentthis.php"
+      ],
+      "notContains": [
+        ", declared in fluentuse.php"
+      ]
+    }
+  },
+  {
+    "id": "hover-declared-in-no-uri-leak",
+    "origin": "spec-hover-nb-wording §1.3：尾串印 baseName(r.Decl.URI)，绝不把传输层 URI 漏进人话（NB displayNameOf 防的是同一件事）。harness URI 是 file:///+仓库相对路径（regress_test.go:151、wire_regress_test.go:45），'file://' 有东西可撞；/tmp/ 那条在初稿里被断言可由 t.TempDir() 撞上，**实查两套 harness 都不经 TempDir**，见结果目录 §5.2 修正",
+    "file": "fluentuse.php",
+    "find": "\\)\\->getField\\(",
+    "at": "getField",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "method getField",
+        ", declared in fluentuse.php"
+      ],
+      "notContains": [
+        "file://",
+        "/tmp/"
+      ]
+    }
+  },
+  {
+    "id": "table-sites-sql-backtick",
+    "origin": "spec-table-usage-sites §5.2：反引号 SQL 表位在索引期入库；行号 1 基钉死；同行 ORDER BY 不得二次捕获（sitesTotal=1）",
+    "file": "tabsites.php",
+    "find": "class ZtSiteSql",
+    "request": "table",
+    "params": {
+      "table": "zt_site_alpha"
+    },
+    "expect": {
+      "contains": [
+        "sitesTotal=1",
+        "site sql",
+        "tabsites.php:14",
+        "name=zt_site_alpha",
+        "basis=anchor",
+        "via=literal",
+        "host=Acme\\TabSites\\ZtSiteSql"
+      ]
+    }
+  },
+  {
+    "id": "table-sites-sql-plain-and-dedup",
+    "origin": "spec-table-usage-sites §1.4：裸形表名带同串 select 闸门 + 别名不捕获；delete from 与 from 同串去重 ⇒ beta 恰好 2 个位点（:20 裸形、:21 delete）",
+    "file": "tabsites.php",
+    "find": "class ZtSiteSql",
+    "request": "table",
+    "params": {
+      "table": "zt_site_beta"
+    },
+    "expect": {
+      "contains": [
+        "sitesTotal=2",
+        "tabsites.php:20",
+        "tabsites.php:21",
+        "name=zt_site_beta"
+      ]
+    }
+  },
+  {
+    "id": "table-sites-factory-normalize",
+    "origin": "spec-table-usage-sites §3.2：M('ZtSiteEpsilon') 经 parse_name+strtolower 落 zt_site_epsilon；句柄绑定标 fail-open（§4 句柄类名≠落表）",
+    "file": "tabsites.php",
+    "find": "class ZtSiteFactory",
+    "request": "table",
+    "params": {
+      "table": "zt_site_epsilon"
+    },
+    "expect": {
+      "contains": [
+        "site factory func=M",
+        "tabsites.php:32",
+        "name=ZtSiteEpsilon",
+        "resolved=zt_site_epsilon",
+        "basis=fail-open",
+        "via=normalize"
+      ]
+    }
+  },
+  {
+    "id": "table-sites-explicit-table",
+    "origin": "spec-table-usage-sites §1.3：->table('x') 字面量显式表名入库 kind=table via=explicit；同函数的 $prefix 拼接形与跨字面量缝合都不产位点（由 runtime-absent 与 unit 守）",
+    "file": "tabsites.php",
+    "find": "function ztSiteDynTable",
+    "request": "table",
+    "params": {
+      "table": "zt_site_zeta"
+    },
+    "expect": {
+      "contains": [
+        "site table",
+        "tabsites.php:41",
+        "name=zt_site_zeta",
+        "via=explicit",
+        "basis=fail-open"
+      ]
+    }
+  },
+  {
+    "id": "table-sites-heredoc-sql",
+    "origin": "spec-table-usage-sites §1.1/§1.4：heredoc 内容参与 sql 匹配（T6 金标第 13 位点形状）；串内 -- 与 # 行注释截断 ⇒ dropped/hash 不得出现。非空前提（eta 命中）与否定断言同条",
+    "file": "tabsites.php",
+    "find": "class ZtSiteHeredoc",
+    "request": "table",
+    "params": {
+      "table": "zt_site_eta"
+    },
+    "expect": {
+      "contains": [
+        "site sql",
+        "sitesTotal=1",
+        "tabsites.php:53"
+      ],
+      "notContains": [
+        "zt_site_dropped",
+        "zt_site_hash"
+      ]
+    }
+  },
+  {
+    "id": "table-sites-d-model-backing",
+    "origin": "spec-table-usage-sites §3.3：D('ZtSiteOrder') 唯一短名命中 ZtSiteOrderModel 的声明链 ⇒ basis=family via=model；同查询里 declaration 合成位点（:86 anchor）也在 sites 面可见",
+    "file": "tabsites.php",
+    "find": "class ZtSiteD",
+    "request": "table",
+    "params": {
+      "table": "zt_site_delta"
+    },
+    "expect": {
+      "contains": [
+        "site factory func=D",
+        "tabsites.php:93",
+        "name=ZtSiteOrder",
+        "resolved=zt_site_delta",
+        "basis=family",
+        "via=model",
+        "site declaration",
+        "tabsites.php:86",
+        "sitesTotal=2",
+        "ZtSiteOrderModel"
+      ]
+    }
+  },
+  {
+    "id": "table-sites-runtime-absent",
+    "origin": "spec-table-usage-sites §1.4：关键字与表名必须同字面量，跨拼接不缝合 ⇒ zt_site_split 无位点。鉴别力来自负控 M3（缝合变体当场翻红），不另立恒绿断言",
+    "file": "tabsites.php",
+    "find": "function ztSiteDynTable",
+    "request": "table",
+    "params": {
+      "table": "zt_site_split"
+    },
+    "expect": {
+      "absent": true
+    }
+  },
+  {
+    "id": "table-sites-comment-absent",
+    "origin": "spec-table-usage-sites §1.1：PHP 行/块注释里的工厂调用不是位点（切片 8 naiveTableScan 教训的位点版）；鉴别力来自负控 M2",
+    "file": "tabsites.php",
+    "find": "class ZtSiteComment",
+    "request": "table",
+    "params": {
+      "table": "zt_site_commented"
+    },
+    "expect": {
+      "absent": true
+    }
+  },
+  {
+    "id": "table-sites-join-first-seg",
+    "origin": "spec-table-usage-sites §1.3：->join('`x` a ON …') 首参表位是落表位点（T6 金标 Cli/OrderController:690 形状）；条件形 'on a=b' 与 join-type 前导 'right join …' 不产位点",
+    "file": "tabsites.php",
+    "find": "class ZtSiteJoin",
+    "request": "table",
+    "params": {
+      "table": "zt_site_join"
+    },
+    "expect": {
+      "contains": [
+        "sitesTotal=1",
+        "site table",
+        "tabsites.php:124",
+        "resolved=zt_site_join",
+        "basis=fail-open",
+        "via=explicit",
+        "ZtSiteJoin"
+      ]
+    }
+  },
+  {
+    "id": "table-sites-quoted-reserved",
+    "origin": "spec-table-usage-sites §1.4：反引号名是 quoted identifier——MySQL 引用即非保留字（legacy-cms order 的 7 个 SQL 金标位点全是 from `order` 形）；保留字表只闸裸形",
+    "file": "tabsites.php",
+    "find": "class ZtSiteQuotedKw",
+    "request": "table",
+    "params": {
+      "table": "group"
+    },
+    "expect": {
+      "contains": [
+        "sitesTotal=1",
+        "site sql",
+        "tabsites.php:133",
+        "name=group resolved=group",
+        "basis=anchor",
+        "via=literal"
+      ]
+    }
+  },
+  {
+    "id": "scan-this-hover-inherited",
+    "origin": "spec-scan-mode-cases §3 / PANIC-FINDING 2026-12-18 (hover on scan-state $this-> site SIGSEGV pre-fix)",
+    "file": "scanthis.php",
+    "noOpen": true,
+    "find": "\\$this->scanThisProbe",
+    "at": "scanThisProbe",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "scanThisProbe",
+        "Scan inherited probe prose"
+      ]
+    }
+  },
+  {
+    "id": "scan-this-def-inherited",
+    "origin": "spec-scan-mode-cases §3 / PANIC-FINDING 2026-12-18 (definition SIGSEGV pre-fix)",
+    "file": "scanthis.php",
+    "noOpen": true,
+    "find": "\\$this->scanThisProbe",
+    "at": "scanThisProbe",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "scanthis.php"
+      ],
+      "lineContains": "function scanThisProbe"
+    }
+  },
+  {
+    "id": "scan-this-completion-ancestor",
+    "origin": "spec-scan-mode-cases §3 / PANIC-FINDING 补正 A（completion 同收口）",
+    "file": "scanthis.php",
+    "noOpen": true,
+    "find": "\\$this->scanThisProbe\\(\\$in\\)",
+    "at": "->",
+    "cursor": "after",
+    "request": "completion",
+    "expect": {
+      "labels": [
+        "scanThisProbe",
+        "work"
+      ]
+    }
+  },
+  {
+    "id": "scan-this-sighelp-args",
+    "origin": "spec-scan-mode-cases §3 / PANIC-FINDING 补正 A（signatureHelp 游标入括号同样中）",
+    "file": "scanthis.php",
+    "noOpen": true,
+    "find": "\\$this->scanThisProbe\\(\\$in\\)",
+    "at": "$in",
+    "request": "signatureHelp",
+    "expect": {
+      "contains": [
+        "scanThisProbe($arg)"
+      ]
+    }
+  },
+  {
+    "id": "scan-hookthis-hover",
+    "origin": "spec-scan-mode-cases §3 镜像 thisannot-hover-field（classless @var $this 兜底通路扫描态同答）",
+    "file": "hookthis.php",
+    "noOpen": true,
+    "find": "\\$this->probeField = 'x'",
+    "at": "probeField",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "probeField"
+      ]
+    }
+  },
+  {
+    "id": "scan-hookthis-def",
+    "origin": "spec-scan-mode-cases §3 镜像 thisannot-def-method（扫描态跨文件 Decl）",
+    "file": "hookthis.php",
+    "noOpen": true,
+    "find": "\\$this->probeMethod\\('y'\\)",
+    "at": "probeMethod",
+    "request": "definition",
+    "expect": {
+      "basenames": [
+        "thisannot.php"
+      ],
+      "lineContains": "function probeMethod"
+    }
+  },
+  {
+    "id": "scan-hookthis-completion",
+    "origin": "spec-scan-mode-cases §3 镜像 thisannot-completion（扫描态成员补全）",
+    "file": "hookthis.php",
+    "noOpen": true,
+    "find": "\\$this->probeField",
+    "at": "->",
+    "cursor": "after",
+    "request": "completion",
+    "expect": {
+      "labels": [
+        "probeField",
+        "probeMethod"
+      ]
+    }
+  },
+  {
+    "id": "scan-td-newclass",
+    "origin": "spec-harness-consolidation §4 类名（扫描态镜像主流 typedef-new-local：类型来自 `new C` 的类名字面量）",
+    "file": "factory.php",
+    "noOpen": true,
+    "find": "\\$loader = new FixtureLoader\\(\\)",
+    "at": "loader",
+    "request": "typeDefinition",
+    "expect": {
+      "basenames": [
+        "factory.php"
+      ],
+      "lineContains": "class FixtureLoader"
+    }
+  },
+  {
+    "id": "scan-td-prop-var",
+    "origin": "spec-harness-consolidation §4 属性（扫描态 $var->prop 命中 @var 注解类型 → 目标类）",
+    "file": "factory.php",
+    "noOpen": true,
+    "find": "return fixture_kernel\\(\\)->bridge->ping\\('x'\\)",
+    "at": "bridge",
+    "request": "typeDefinition",
+    "expect": {
+      "basenames": [
+        "factory.php"
+      ],
+      "lineContains": "class FixtureBridge"
+    }
+  },
+  {
+    "id": "scan-td-method-return",
+    "origin": "spec-harness-consolidation §4 方法（扫描态 $this->m() 命中 @return 类型 → 目标类）",
+    "file": "factory.php",
+    "noOpen": true,
+    "find": "\\$this->kernel\\(\\)->classs\\('wesession'\\)",
+    "at": "kernel",
+    "request": "typeDefinition",
+    "expect": {
+      "basenames": [
+        "factory.php"
+      ],
+      "lineContains": "class FixtureLoader"
+    }
+  },
+  {
+    "id": "scan-td-ghost-absent",
+    "origin": "spec-harness-consolidation §4 负控：类型 TdGhostUndefined 全仓无定义，typeDefinition 不得瞎猜落点",
+    "file": "tdneg.php",
+    "noOpen": true,
+    "find": "\\$this->tdGhostProp",
+    "at": "tdGhostProp",
+    "request": "typeDefinition",
+    "expect": {
+      "absent": true
+    }
+  },
+  {
+    "id": "r1-propscope-sibling-endorse-prop",
+    "origin": "spec-prop-ambiguous-scope §2.1-4: sibling plain assign must not taint other-method read",
+    "file": "propassign.php",
+    "find": "function readSibling",
+    "at": "gitlab",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "gitlabModel"
+      ]
+    }
+  },
+  {
+    "id": "r1-propscope-sibling-endorse-hop",
+    "origin": "spec-prop-ambiguous-scope §2.1-4: hop receiver endorsed after narrowing",
+    "file": "propassign.php",
+    "find": "function readSibling",
+    "at": "apiGetSinglePipeline",
+    "request": "hover",
+    "expect": {
+      "contains": [
+        "gitlabModel"
+      ]
+    }
+  },
+  {
+    "id": "r1-propscope-samefn-abstain",
+    "origin": "spec-prop-ambiguous-scope §2.1-1 negative control: same-function assign then read",
+    "file": "propassign.php",
+    "find": "function sameFn",
+    "at": "apiGetSinglePipeline",
+    "request": "hover",
+    "expect": {
+      "absent": true
+    }
+  },
+  {
+    "id": "r1-propscope-ctor-init-abstain",
+    "origin": "spec-prop-ambiguous-scope §2.1-3: __construct assign keeps class-wide abstain",
+    "file": "propassign.php",
+    "find": "function readCtorInit",
+    "at": "listTeams",
+    "request": "hover",
+    "expect": {
+      "absent": true
+    }
+  },
+  {
+    "id": "r1-propscope-ref-assign-abstain",
+    "origin": "spec-prop-ambiguous-scope §2.1-2: reference assign anywhere keeps abstain at other-method read",
+    "file": "propassign.php",
+    "find": "function readFlowRef",
+    "at": "trackFlow",
+    "request": "hover",
+    "expect": {
+      "absent": true
+    }
+  },
+  {
+    "id": "r1-propscope-closure-folded-abstain",
+    "origin": "spec-prop-ambiguous-scope §2.2: closure body folds into enclosing method",
+    "file": "propassign.php",
+    "find": "function closureScope",
+    "at": "rollWeekly",
+    "request": "hover",
+    "expect": {
+      "absent": true
+    }
+  },
+  {
+    "id": "r1-propscope-sibling-endorse-scan",
+    "origin": "spec-prop-ambiguous-scope §2.1-4 scan-state (f==nil temp-parse path) parity",
+    "file": "propassign.php",
+    "find": "function readSibling",
+    "at": "apiGetSinglePipeline",
+    "request": "hover",
+    "noOpen": true,
+    "expect": {
+      "contains": [
+        "gitlabModel"
+      ]
+    }
+  },
+  {
+    "id": "impact-exit-literal-on-landing-line",
+    "origin": "spec-impact-exit §3.3：列名就在落点行 ⇒ form=literal、guard=literal；行号 1 基、file 仓库相对（§8.3）",
+    "file": "impactcol.php",
+    "find": "class ZtIcBaseModel",
+    "request": "impact",
+    "params": {
+      "table": "zt_ic_order",
+      "column": "ic_stat"
+    },
+    "expect": {
+      "contains": [
+        "query=zt_ic_order/ic_stat",
+        "site predicate impactcol.php:47 form=literal",
+        "guard=literal",
+        "basis=anchor",
+        "host ZtIcBaseModel via=tableName"
+      ]
+    }
+  },
+  {
+    "id": "impact-exit-inject-same-method",
+    "origin": "§3.2/§3.3 主靶：列名不在落点行、由同方法更早行进袋 ⇒ form=inject:w@54、落点 55。第七轮六臂 missing 里最大形态类就是这个（19/41，全部行内不可见）",
+    "file": "impactcol.php",
+    "find": "class ZtIcBaseModel",
+    "request": "impact",
+    "params": {
+      "table": "zt_ic_order",
+      "column": "ic_stat"
+    },
+    "expect": {
+      "contains": [
+        "site predicate impactcol.php:55 form=inject:w@54",
+        "var=w",
+        "inject=54",
+        "guard=unconditional"
+      ]
+    }
+  },
+  {
+    "id": "impact-exit-inject-via-array-merge",
+    "origin": "§3.2 via 字段（金标实测 2 条走 array_merge）：进袋来路必须与 direct 区分",
+    "file": "impactcol.php",
+    "find": "class ZtIcBaseModel",
+    "request": "impact",
+    "params": {
+      "table": "zt_ic_order",
+      "column": "ic_stat"
+    },
+    "expect": {
+      "contains": [
+        "site predicate impactcol.php:63",
+        "via=array_merge"
+      ]
+    }
+  },
+  {
+    "id": "impact-exit-row-array-is-write",
+    "origin": "§3.3 `inject:order` 12 条＝整行数组进 SET ⇒ entry/kind 都是 write，不看动词表；counts.write 同时被钉（§7.1 第 2 条四态分列）",
+    "file": "impactcol.php",
+    "find": "class ZtIcBaseModel",
+    "request": "impact",
+    "params": {
+      "table": "zt_ic_order",
+      "column": "ic_stat"
+    },
+    "expect": {
+      "contains": [
+        "site write impactcol.php:70",
+        "kind=write",
+        "counts predicate="
+      ]
+    }
+  },
+  {
+    "id": "impact-exit-projection-and-rawsql",
+    "origin": "§3.3：field() 串里的列名＝projection(form=proj)；query() 原生串＝rawsql。两态都不许折进 predicate/literal",
+    "file": "impactcol.php",
+    "find": "class ZtIcBaseModel",
+    "request": "impact",
+    "params": {
+      "table": "zt_ic_order",
+      "column": "ic_stat"
+    },
+    "expect": {
+      "contains": [
+        "site projection impactcol.php:76 form=proj",
+        "site rawsql impactcol.php:82 form=rawsql"
+      ]
+    }
+  },
+  {
+    "id": "impact-exit-open-interprocedural-counted",
+    "origin": "§9.1 + §3.6：跨过程进袋（$o = $this->buildWhere()）不判定，但必须计入 openTotal 并给样本——否则读端把闭集当全仓影响面",
+    "file": "impactcol.php",
+    "find": "class ZtIcBaseModel",
+    "request": "impact",
+    "params": {
+      "table": "zt_ic_order",
+      "column": "ic_stat"
+    },
+    "expect": {
+      "contains": [
+        "openTotal=",
+        "open impactcol.php:89"
+      ],
+      "notContains": [
+        "site predicate impactcol.php:89"
+      ]
+    }
+  },
+  {
+    "id": "impact-exit-guard-conditional",
+    "origin": "§5.2 + §11.1-Q2：guard 走结构判定（落点在 if 块内）而非词面；同一次查询里 unconditional 与 conditional 必须同时可见，否则恒真断言无鉴别力",
+    "file": "impactcol.php",
+    "find": "class ZtIcBaseModel",
+    "request": "impact",
+    "params": {
+      "table": "zt_ic_order",
+      "column": "ic_stat"
+    },
+    "expect": {
+      "contains": [
+        "site predicate impactcol.php:98",
+        "guard=conditional",
+        "guard=unconditional"
+      ]
+    }
+  },
+  {
+    "id": "impact-exit-guard-filter-unconditional",
+    "origin": "§3.1 guard 参数：unconditional 只回无条件进入的位点，literal 行（:47）必须消失",
+    "file": "impactcol.php",
+    "find": "class ZtIcBaseModel",
+    "request": "impact",
+    "params": {
+      "table": "zt_ic_order",
+      "column": "ic_stat",
+      "guard": "unconditional"
+    },
+    "expect": {
+      "notContains": [
+        "impactcol.php:47"
+      ]
+    }
+  },
+  {
+    "id": "impact-exit-decoy-other-table-absent",
+    "origin": "§7.2 N3：别的表（zt_ic_cart）的同名列一律不收。鉴别力来自把 impactBind 的句柄闸拆掉——当场翻红",
+    "file": "impactcol.php",
+    "find": "class ZtIcBaseModel",
+    "request": "impact",
+    "params": {
+      "table": "zt_ic_order",
+      "column": "ic_stat"
+    },
+    "expect": {
+      "notContains": [
+        "impactcoldecoy.php"
+      ],
+      "contains": [
+        "site predicate impactcol.php:47"
+      ]
+    }
+  },
+  {
+    "id": "impact-exit-host-method-on-other-handle-absent",
+    "origin": "§7.2 N3 的难形：**宿主类自己的方法**里操作别表句柄（$cart = D('ZtIcCart')）。文件级过滤会收下它（inject-feasibility §2：binding-only precision 只到 0.490），必须靠句柄归属拒收",
+    "file": "impactcol.php",
+    "find": "class ZtIcBaseModel",
+    "request": "impact",
+    "params": {
+      "table": "zt_ic_order",
+      "column": "ic_stat"
+    },
+    "expect": {
+      "notContains": [
+        "impactcol.php:108",
+        "impactcol.php:114"
+      ],
+      "contains": [
+        "site predicate impactcol.php:55"
+      ]
+    }
+  },
+  {
+    "id": "impact-exit-comment-line-absent",
+    "origin": "§7.2 N5：注释里的 ORM 调用不是位点（切片 8 naiveTableScan 教训的列位点版）；:114 是整行注释",
+    "file": "impactcol.php",
+    "find": "class ZtIcBaseModel",
+    "request": "impact",
+    "params": {
+      "table": "zt_ic_order",
+      "column": "ic_stat"
+    },
+    "expect": {
+      "notContains": [
+        "impactcol.php:114"
+      ],
+      "contains": [
+        "site predicate impactcol.php:47"
+      ]
+    }
+  },
+  {
+    "id": "impact-exit-with-host-func",
+    "origin": "§3.1/§3.2 withHost：补 host（限定名）与 func（所在函数），行号仍 1 基",
+    "file": "impactcol.php",
+    "find": "class ZtIcBaseModel",
+    "request": "impact",
+    "params": {
+      "table": "zt_ic_order",
+      "column": "ic_stat",
+      "withHost": true
+    },
+    "expect": {
+      "contains": [
+        "host=ZtIcOrderModel",
+        "func=ztIcProbeInject"
+      ]
+    }
+  },
+  {
+    "id": "impact-exit-host-param-resolves-table",
+    "origin": "§3.1 host 入参：由服务端沿表归属链还原成 table（含祖先声明，$tableName 在基类）",
+    "file": "impactcol.php",
+    "find": "class ZtIcBaseModel",
+    "request": "impact",
+    "params": {
+      "host": "ZtIcOrderModel",
+      "column": "ic_stat"
+    },
+    "expect": {
+      "contains": [
+        "query=zt_ic_order/ic_stat",
+        "site predicate impactcol.php:47"
+      ]
+    }
+  },
+  {
+    "id": "impact-exit-empty-target-not-guess",
+    "origin": "§7.2 N7：缺 column 或缺 table/host 一律回空对象，绝不退化成\"全仓所有 ic_stat\"",
+    "file": "impactcol.php",
+    "find": "class ZtIcBaseModel",
+    "request": "impact",
+    "params": {
+      "column": "ic_stat"
+    },
+    "expect": {
+      "absent": true
+    }
+  },
+  {
+    "id": "impact-exit-empty-column-not-guess",
+    "origin": "§7.2 N7 的另一半：table 有、column 空＝空集（空串过滤不可断言的那一半在 §11.1-Q5 的线性扫里）",
+    "file": "impactcol.php",
+    "find": "class ZtIcBaseModel",
+    "request": "impact",
+    "params": {
+      "table": "zt_ic_order",
+      "column": ""
+    },
+    "expect": {
+      "absent": true
+    }
+  },
+  {
+    "id": "impact-exit-ambiguous-target-errors",
+    "origin": "§3.1：table 与 host 同时给＝via 二义，报错不猜（宁红不静默）",
+    "file": "impactcol.php",
+    "find": "class ZtIcBaseModel",
+    "request": "impact",
+    "params": {
+      "table": "zt_ic_order",
+      "host": "ZtIcOrderModel",
+      "column": "ic_stat"
+    },
+    "expect": {
+      "contains": [
+        "impact error:"
+      ]
+    }
+  },
+  {
+    "id": "impact-exit-unknown-keys-visible",
+    "origin": "§8.1 实测坑：探针会静默丢掉未知顶层键 ⇒ 服务端二次解 map 回 warn，把\"成功空答\"变成可见错误",
+    "file": "impactcol.php",
+    "find": "class ZtIcBaseModel",
+    "request": "impact",
+    "params": {
+      "table": "zt_ic_order",
+      "column": "ic_stat",
+      "colunm": "ic_stat"
+    },
+    "expect": {
+      "contains": [
+        "warn=unknown-keys:[colunm]"
+      ]
+    }
+  },
+  {
+    "id": "impact-exit-scope-first-hides-vendor",
+    "origin": "§11.1-Q3（复用 members 的 scope 通道，不开新键）：依赖域同表宿主默认可见且 first=false，scope=first 时整条隐藏",
+    "file": "impactcol.php",
+    "find": "class ZtIcBaseModel",
+    "request": "impact",
+    "params": {
+      "table": "zt_ic_order",
+      "column": "ic_stat"
+    },
+    "expect": {
+      "contains": [
+        "site predicate impactcolvendor.php:17",
+        "first=false"
+      ]
+    }
+  },
+  {
+    "id": "impact-exit-scope-first-on",
+    "origin": "同上的反面：scope=first 必须把 vendor 那条摘掉（两条配对，单条是恒真断言）",
+    "file": "impactcol.php",
+    "find": "class ZtIcBaseModel",
+    "request": "impact",
+    "params": {
+      "table": "zt_ic_order",
+      "column": "ic_stat",
+      "scope": "first"
+    },
+    "expect": {
+      "notContains": [
+        "site predicate impactcolvendor.php:17"
+      ]
+    }
+  },
+  {
+    "id": "impact-exit-scan-state",
+    "origin": "扫描态（d.f==nil 的按需读盘路径）与打开态同指纹——§7.1 第 5 条要求新出口两套 harness 都进，这里钉内部面的 noOpen 分流",
+    "file": "impactcol.php",
+    "find": "class ZtIcBaseModel",
+    "request": "impact",
+    "params": {
+      "table": "zt_ic_order",
+      "column": "ic_stat"
+    },
+    "noOpen": true,
+    "expect": {
+      "contains": [
+        "site predicate impactcol.php:47"
+      ]
+    }
+  },
+  {
+    "id": "impact-exit-subclass-table-override-absent",
+    "origin": "§12.2/§12.4 补测：子类自己声明 $tableName='zt_ic_split'＝覆盖父表，其体内 ic_stat 位点属别的表；同时钉 classFamily 不把表亲算进后代（v1 事故：329 宿主）",
+    "file": "impactcol.php",
+    "find": "class ZtIcBaseModel",
+    "request": "impact",
+    "params": {
+      "table": "zt_ic_order",
+      "column": "ic_stat",
+      "withHost": true
+    },
+    "expect": {
+      "contains": [
+        "site predicate impactcol.php:47"
+      ],
+      "notContains": [
+        "impactcol.php:132",
+        "ZtIcSplitModel"
+      ]
+    }
+  },
+  {
+    "id": "impact-exit-unknown-host-errors",
+    "origin": "§3.1 与 N7 的另一半：host 指向不存在的类时报错不猜——把 host 解析写成'查不到就回空集'的实现会在这里翻红（空集与查不到必须是两件事）",
+    "file": "impactcol.php",
+    "find": "class ZtIcBaseModel",
+    "request": "impact",
+    "params": {
+      "host": "ZtIcNoSuchModel",
+      "column": "ic_stat"
+    },
+    "expect": {
+      "contains": [
+        "impact error:"
+      ]
+    }
+  },
+  {
+    "id": "live-exit-flat-tree-no-verdict",
+    "origin": "spec-impact-exit §4.2/Q4：扁平树（无 module/<mod>/ext/model 形状）不下结论——路径形状不符就不给 live，宁缺勿猜",
+    "file": "livemerge.php",
+    "find": "class ZtLvMergeModel",
+    "request": "membersLive",
+    "params": {
+      "host": "ZtLvMergeModel",
+      "name": "ztLvTarget",
+      "withLive": true
+    },
+    "expect": {
+      "contains": [
+        "member method ZtLvMergeModel::ztLvTarget",
+        "live none"
+      ],
+      "notContains": [
+        "declaredIn=",
+        "excl ",
+        "hop "
+      ]
+    }
+  },
+  {
+    "id": "live-exit-yield-shape-absent",
+    "origin": "§7.2 N8：宿主类里存在 $this-><prop> = new … 文本赋值＝R1 让位面，live 段不产出",
+    "file": "liveclass.php",
+    "find": "class ZtLvAssignModel",
+    "request": "membersLive",
+    "params": {
+      "host": "ZtLvAssignModel",
+      "name": "ztLvAssignTarget",
+      "withLive": true
+    },
+    "expect": {
+      "contains": [
+        "member method ZtLvAssignModel::ztLvAssignTarget",
+        "live none"
+      ],
+      "notContains": [
+        "declaredIn="
+      ]
+    }
+  },
+  {
+    "id": "live-exit-merged-class-host-absent",
+    "origin": "§4.4 第 2 条：合并后的运行期类名不是索引里的声明类，不能拿它冒充 declaredIn",
+    "file": "liveclass.php",
+    "find": "class ZtLvXuanZtLvMerge",
+    "request": "membersLive",
+    "params": {
+      "host": "ZtLvXuanZtLvMerge",
+      "name": "ztLvTarget",
+      "withLive": true
+    },
+    "expect": {
+      "contains": [
+        "member method ZtLvXuanZtLvMerge::ztLvTarget",
+        "live none"
+      ],
+      "notContains": [
+        "declaredIn="
+      ]
+    }
+  },
+  {
+    "id": "live-exit-property-not-claimed",
+    "origin": "§4.2 诚实面：B1 只回答方法声明哪条活着，property 一律不认领",
+    "file": "livemerge.php",
+    "find": "public \\$ztLvProp",
+    "request": "membersLive",
+    "params": {
+      "host": "ZtLvMergeModel",
+      "name": "ztLvProp",
+      "kind": "property",
+      "withLive": true
+    },
+    "expect": {
+      "contains": [
+        "member property ZtLvMergeModel::$ztLvProp",
+        "live none"
+      ],
+      "notContains": [
+        "declaredIn="
+      ]
+    }
+  },
+  {
+    "id": "live-exit-no-host-no-guess",
+    "origin": "§4.2 逐宿主判定：不给 host 时跨宿主命中同名方法，但绝不合成一个 live 结论",
+    "file": "livehook.php",
+    "find": "public function ztLvTarget",
+    "request": "membersLive",
+    "params": {
+      "name": "ztLvTarget",
+      "withLive": true
+    },
+    "expect": {
+      "contains": [
+        "member method ZtLvMergeModel::ztLvTarget",
+        "member method ZtLvXuanZtLvMerge::ztLvTarget",
+        "live none"
+      ],
+      "notContains": [
+        "class=ext",
+        "member function"
+      ]
+    }
+  },
+  {
+    "id": "live-exit-default-off-unchanged",
+    "origin": "§11.1-Q4 红线：不带 withLive 的响应必须与旧版逐字节相同（既有调用方含 NB 侧不受影响）",
+    "file": "livemerge.php",
+    "find": "class ZtLvMergeModel",
+    "request": "members",
+    "params": {
+      "host": "ZtLvMergeModel",
+      "name": "ztLvTarget"
+    },
+    "expect": {
+      "contains": [
+        "member method ZtLvMergeModel::ztLvTarget"
+      ],
+      "notContains": [
+        "live class=",
+        "declaredIn="
+      ]
+    }
+  },
+  {
+    "id": "live-exit-scan-state-no-verdict",
+    "origin": "扫描态（f==nil）与打开态同指纹：不给形状外的结论",
+    "noOpen": true,
+    "file": "livemerge.php",
+    "find": "class ZtLvMergeModel",
+    "request": "membersLive",
+    "params": {
+      "host": "ZtLvMergeModel",
+      "name": "ztLvTarget",
+      "withLive": true
+    },
+    "expect": {
+      "contains": [
+        "member method ZtLvMergeModel::ztLvTarget",
+        "live none"
+      ],
+      "notContains": [
+        "declaredIn="
+      ]
+    }
+  },
+  {
+    "id": "impact-rule-a-multiline-array-lands-on-key-line",
+    "origin": "规则 A 回归（建片实测救回 6 条金标 literal 的形状）：`->where([` 换行、键在后续行 ⇒ 落点是键行 :144，不是动词行 :141",
+    "file": "impactcol.php",
+    "find": "class ZtIcBaseModel",
+    "request": "impact",
+    "params": {
+      "table": "zt_ic_order",
+      "column": "ic_stat"
+    },
+    "expect": {
+      "contains": [
+        "site predicate impactcol.php:144"
+      ],
+      "notContains": [
+        "site predicate impactcol.php:141"
+      ]
+    }
+  },
+  {
+    "id": "impact-rule-b-rawsql-string-line",
+    "origin": "规则 B 回归（金标 rawsql 距离集 1/1/2/3/18/24 的 3 行版）：串在更早行 ⇒ 落点是串行 :151，且 FROM 表名必须命中目标表",
+    "file": "impactcol.php",
+    "find": "class ZtIcBaseModel",
+    "request": "impact",
+    "params": {
+      "table": "zt_ic_order",
+      "column": "ic_stat"
+    },
+    "expect": {
+      "contains": [
+        "site rawsql impactcol.php:151"
+      ],
+      "notContains": [
+        "site rawsql impactcol.php:152"
+      ]
+    }
+  },
+  {
+    "id": "impact-prune-subscript-read",
+    "origin": "剪枝回归：`$row['ic_stat'] == 34` 是 PHP 侧分支条件，未进 SQL ⇒ :158 不得成为位点（实测此类形状占金标 excluded 的两条）",
+    "file": "impactcol.php",
+    "find": "class ZtIcBaseModel",
+    "request": "impact",
+    "params": {
+      "table": "zt_ic_order",
+      "column": "ic_stat"
+    },
+    "expect": {
+      "contains": [
+        "site predicate impactcol.php:47"
+      ],
+      "notContains": [
+        "impactcol.php:158",
+        "impactcol.php:159"
+      ]
+    }
+  },
+  {
+    "id": "empty-reason-table-blank-param",
+    "origin": "spec-empty-answer-reasons §3 A1：空串表名必须自证是『参数缺失』而非『没有归属』",
+    "file": "tableown.php",
+    "find": "class ZtTableBase",
+    "request": "table",
+    "params": {
+      "table": ""
+    },
+    "expect": {
+      "labels": [
+        "emptyReason=empty-param"
+      ]
+    }
+  },
+  {
+    "id": "empty-reason-table-unknown-table",
+    "origin": "§3 A2：表名合法但仓里没有＝target-not-resolved，与 no-match 是两件事",
+    "file": "tableown.php",
+    "find": "class ZtTableBase",
+    "request": "table",
+    "params": {
+      "table": "zz_no_such_table"
+    },
+    "expect": {
+      "labels": [
+        "emptyReason=target-not-resolved"
+      ]
+    }
+  },
+  {
+    "id": "empty-reason-table-typo-key",
+    "origin": "§8.1 实测坑：顶层键名写错会被探针静默丢弃 ⇒ 必须落 unknown-keys:[tabel]，不许回空答",
+    "file": "tableown.php",
+    "find": "class ZtTableBase",
+    "request": "table",
+    "params": {
+      "tabel": "zt_own_base"
+    },
+    "expect": {
+      "labels": [
+        "emptyReason=unknown-keys:[tabel]"
+      ]
+    }
+  },
+  {
+    "id": "empty-reason-absent-on-hits",
+    "origin": "§2 规则 1：有结果的响应不许出现 emptyReason（负控 N2 的 cases 面）",
+    "file": "tableown.php",
+    "find": "class ZtTableBase",
+    "request": "table",
+    "params": {
+      "table": "zt_own_base"
+    },
+    "expect": {
+      "contains": [
+        "via=tableName"
+      ],
+      "notLabels": [
+        "emptyReason="
+      ]
+    }
+  },
+  {
+    "id": "empty-reason-impact-empty-param",
+    "origin": "§3 A4：impact 缺靶（既无 table 也无 host）",
+    "file": "impactcol.php",
+    "find": "class ZtIcBaseModel",
+    "request": "impact",
+    "params": {
+      "column": "ic_stat"
+    },
+    "expect": {
+      "labels": [
+        "emptyReason=empty-param"
+      ]
+    }
+  },
+  {
+    "id": "empty-reason-impact-no-match",
+    "origin": "§3 A5：靶解析成功、扫完未触顶、列名不存在 ⇒ 唯一可当结论的 no-match；且不得退化成只有 warn",
+    "file": "impactcol.php",
+    "find": "class ZtIcBaseModel",
+    "request": "impact",
+    "params": {
+      "table": "zt_ic_order",
+      "column": "zz_nocol"
+    },
+    "expect": {
+      "labels": [
+        "emptyReason=no-match"
+      ],
+      "notLabels": [
+        "warn="
+      ]
+    }
+  },
+  {
+    "id": "empty-reason-impact-warn-apart",
+    "origin": "§2 规则 2：warn（异常形状）与 emptyReason（为何是空）互不替换——本例有结果 ⇒ 只有 warn，emptyReason 必须缺席",
+    "file": "impactcol.php",
+    "find": "class ZtIcBaseModel",
+    "request": "impact",
+    "params": {
+      "table": "zt_ic_order",
+      "column": "ic_stat",
+      "colunm": "ic_stat"
+    },
+    "expect": {
+      "contains": [
+        "warn=unknown-keys:[colunm]",
+        "site predicate impactcol.php:47"
+      ],
+      "notLabels": [
+        "emptyReason="
+      ]
+    }
+  },
+  {
+    "id": "empty-reason-impact-open-only",
+    "origin": "§2 第六值：闭集为空但有跨过程候选＝open-only，读端不许当「该列没被用」（对应禅道 story::title 的 total=0/openTotal=78 形状）",
+    "file": "impactghost.php",
+    "find": "class ZtIcGhostModel",
+    "request": "impact",
+    "params": {
+      "table": "zt_ic_ghost",
+      "column": "ic_stat"
+    },
+    "expect": {
+      "labels": [
+        "emptyReason=open-only"
+      ]
+    }
+  },
+  {
+    "id": "empty-reason-members-host-not-found",
+    "origin": "§2 表第四行：members 的 host 查无此类没有别的信号，只能落 target-not-resolved（跨仓实测的静默例之一）",
+    "file": "memberdisc.php",
+    "find": "class MDBase",
+    "request": "members",
+    "params": {
+      "host": "ZzNoSuchHost",
+      "name": "mdProbeMember"
+    },
+    "expect": {
+      "labels": [
+        "emptyReason=target-not-resolved"
+      ]
+    }
+  },
+  {
+    "id": "table-consts-prefixed-logical-match",
+    "origin": "spec-impact-exit §4.3 / 跨仓实测：禅道表归属走 define('TABLE_X', 前缀拼接)；logical 精确命中且**绝不物化前缀**（table 原样回显 {prefix}story）。同 logical 的重复 define 不去重＝事实",
+    "file": "ztconstown.php",
+    "find": "define\\('TABLE_ZTOWN_STORY'",
+    "request": "table",
+    "params": {
+      "table": "story"
+    },
+    "expect": {
+      "contains": [
+        "constsTotal=2",
+        "const TABLE_ZTOWN_STORY table={prefix}story state=prefixed",
+        "logical=story",
+        "prefixSrc="
+      ],
+      "notContains": [
+        "TABLE_ZTOWN_STORY2",
+        "TABLE_ZTOWN_RUNTIME",
+        "zt_story"
+      ]
+    }
+  },
+  {
+    "id": "table-consts-literal-exact",
+    "origin": "字面量形（无占位）精确命中；同时钉住『不做后缀反推』的边界——查 zt_const_user 命中，查 user 不得反推出它",
+    "file": "ztconstown.php",
+    "find": "define\\('TABLE_ZTOWN_USER'",
+    "request": "table",
+    "params": {
+      "table": "zt_const_user"
+    },
+    "expect": {
+      "contains": [
+        "const TABLE_ZTOWN_USER table=zt_const_user state=literal"
+      ],
+      "notContains": [
+        "{prefix}"
+      ]
+    }
+  },
+  {
+    "id": "table-consts-runtime-never-matches",
+    "origin": "State=runtime（值依赖 $config->db->name）永不满足匹配：这是『宁欠不噪』的硬闸，去掉它禅道会冒出一堆假归属",
+    "file": "ztconstown.php",
+    "find": "define\\('TABLE_ZTOWN_RUNTIME'",
+    "request": "table",
+    "params": {
+      "table": "story"
+    },
+    "expect": {
+      "contains": [
+        "const TABLE_ZTOWN_STORY"
+      ],
+      "notContains": [
+        "TABLE_ZTOWN_RUNTIME"
+      ]
+    }
+  },
+  {
+    "id": "table-consts-not-table-ignored",
+    "origin": "State=not_table（值是散文/SQL 片段）不产归属事实；同文件的 nowdoc/heredoc 内 define 同样不产出",
+    "file": "ztconstown.php",
+    "find": "define\\('TABLE_ZTOWN_NOT'",
+    "request": "table",
+    "params": {
+      "table": "not a table"
+    },
+    "expect": {
+      "absent": true
+    }
+  },
+  {
+    "id": "table-consts-heredoc-define-absent",
+    "origin": "heredoc/nowdoc 体内的 define 不是事实（与 table_sites 同一词法口径，naive 正则会假命中）；查 ztownheredoc 必须全空",
+    "file": "ztconstown.php",
+    "find": "define\\('TABLE_ZTOWN_HEREDOC'",
+    "request": "table",
+    "params": {
+      "table": "ztownheredoc"
+    },
+    "expect": {
+      "absent": true
+    }
+  },
+  {
+    "id": "table-consts-refs-and-classes-unchanged",
+    "origin": "红线：consts 是平级段（classes/sites 一字不动）＋ refs 只认代码态调用头。实测 refs=4（:15/:20/:21/:22），而 :27 串内同名、:28 行注释、:29 块注释、nowdoc 体内四处**必须不计**——把扫描换成朴素子串匹配，这个数会变，用例当场翻红",
+    "file": "ztconstown.php",
+    "find": "define\\('TABLE_ZTOWN_STORY'",
+    "request": "table",
+    "params": {
+      "table": "story"
+    },
+    "expect": {
+      "contains": [
+        "const TABLE_ZTOWN_STORY table={prefix}story",
+        "state=prefixed",
+        "refs=4",
+        "logical=story"
+      ],
+      "notContains": [
+        "TABLE_ZTOWN_RUNTIME",
+        "TABLE_ZTOWN_STORY2",
+        "refs=8"
+      ]
+    }
+  },
+  {
+    "id": "impact-miss-fqn-direct-construct",
+    "origin": "docs/spec-round8-axis.md §5 类 1 FQN 直构：`(new \\A\\B\\Order())->where([...])` 与 `$pm = (new \\A\\B\\Order);` 这类多段前导反斜杠句柄必须还原出表归属。正控 :60/:68/:75 三条，负控 :82 是别表 FQN（ZtIcMissLog）",
+    "file": "impactmiss.php",
+    "find": "class ZtIcMissHost",
+    "request": "impact",
+    "params": {
+      "table": "zt_ic_miss",
+      "column": "ic_miss_col"
+    },
+    "expect": {
+      "contains": [
+        "query=zt_ic_miss/ic_miss_col",
+        "site predicate impactmiss.php:60 form=literal",
+        "site projection impactmiss.php:68",
+        "site predicate impactmiss.php:75"
+      ],
+      "notContains": [
+        "impactmiss.php:82"
+      ]
+    }
+  },
+  {
+    "id": "impact-miss-subquery-rawsql-self-binding",
+    "origin": "docs/spec-round8-axis.md §5 类 2 子查询 rawsql：句柄是**形参**（本函数无赋值锚）时，归属由 SQL 自身的**外层 FROM** 点名（金标 Auser/Order.php:918、Model/Order.php:1033 同形）。落点＝串行 :91；负控 :101 的列只在子查询里、外层 FROM 是别的表 ⇒ 连同消费行 :102 一律不收",
+    "file": "impactmiss.php",
+    "find": "class ZtIcMissHost",
+    "request": "impact",
+    "params": {
+      "table": "zt_ic_miss",
+      "column": "ic_miss_col"
+    },
+    "expect": {
+      "contains": [
+        "site rawsql impactmiss.php:91",
+        "site rawsql impactmiss.php:151"
+      ],
+      "notContains": [
+        "impactmiss.php:95",
+        "site rawsql impactmiss.php:101",
+        "impactmiss.php:102"
+      ]
+    }
+  },
+  {
+    "id": "impact-miss-rawsql-cross-line-window",
+    "origin": "docs/spec-round8-axis.md §5 类 3 跨行窗口：串行与消费行相距 35 行（>32 旧窗），且句柄写成对齐空格形 `$h    = new …`（金标 RiskManagementLogic.php:148→175 同形）⇒ 落点仍是串行 :110，动词行 :145 不得双发；3c 另钉\"闭包头不是函数起点\"（:203 赋值→:207 消费）",
+    "file": "impactmiss.php",
+    "find": "class ZtIcMissHost",
+    "request": "impact",
+    "params": {
+      "table": "zt_ic_miss",
+      "column": "ic_miss_col"
+    },
+    "expect": {
+      "contains": [
+        "site rawsql impactmiss.php:110",
+        "site rawsql impactmiss.php:151",
+        "site predicate impactmiss.php:207"
+      ],
+      "notContains": [
+        "impactmiss.php:145"
+      ]
+    }
+  },
+  {
+    "id": "impact-miss-chain-head-literal-survives",
+    "origin": "docs/spec-round8-axis.md §5 类 4 链首行：链首 :161 的 field 串里有字面列名，同语句下一环 `find($rows[0]['id'])` 的首参是**下标标量**而非整袋数组 ⇒ :161 必须成立；:162 只计 scalar-arg 开放、:170 的整袋来源不明仍是 interprocedural 且不得收成位点",
+    "file": "impactmiss.php",
+    "find": "class ZtIcMissHost",
+    "request": "impact",
+    "params": {
+      "table": "zt_ic_miss",
+      "column": "ic_miss_col"
+    },
+    "expect": {
+      "contains": [
+        "site projection impactmiss.php:161",
+        "open impactmiss.php:162 reason=scalar-arg",
+        "open impactmiss.php:170 reason=interprocedural"
+      ],
+      "notContains": [
+        "site projection impactmiss.php:162",
+        "site predicate impactmiss.php:170"
+      ]
+    }
+  },
+  {
+    "id": "impact-miss-long-chain-lands-on-first-line",
+    "origin": "§3.2 落点口径\"该语句里第一个让该列进入 SQL 的行\"（§12.4 登记的欠账）：长链里链首投影行 :184 早于谓词键行 :188，金标 RiskManagementLogic.php:175 取的是链首 ⇒ 一条语句只出一行且取最早行；:190 的字符串形实参只计开放",
+    "file": "impactmiss.php",
+    "find": "class ZtIcMissHost",
+    "request": "impact",
+    "params": {
+      "table": "zt_ic_miss",
+      "column": "ic_miss_col"
+    },
+    "expect": {
+      "contains": [
+        "site projection impactmiss.php:184",
+        "open impactmiss.php:190 reason=scalar-arg"
+      ],
+      "notContains": [
+        "impactmiss.php:188",
+        "impactmiss.php:191"
+      ]
+    }
+  },
+  {
+    "id": "impact-exit-zentao-const-channel",
+    "origin": "P6 第二片（crossrepo README §2）：禅道 define 表名常量 → 查询期回退通道。table=impztstory 还原到 TABLE_IMPZT_STORY（prefixed 态、前缀未知不造 zt_ 名），靶 testdata/fixtures/impactzt.php:28/:34",
+    "file": "impactzt.php",
+    "find": "class impztStoryModel",
+    "request": "impact",
+    "params": {
+      "table": "impztstory",
+      "column": "impzt_title"
+    },
+    "expect": {
+      "contains": [
+        "query=impztstory/impzt_title",
+        "host impztStoryModel via=const-table impactzt.php:28",
+        "site predicate impactzt.php:28 form=literal",
+        "site predicate impactzt.php:34 form=literal",
+        "basis=anchor",
+        "via=const-table:TABLE_IMPZT_STORY"
+      ],
+      "notLabels": [
+        "emptyReason="
+      ]
+    }
+  },
+  {
+    "id": "impact-exit-zentao-const-window-guards",
+    "origin": "常量通道 precision 守卫（inject-feasibility.md §3 的等价物）：同语句点名别表常量 :57、runtime 态常量 :63、无 from(常量) 裸链 :79、引号串 :72、nowdoc :85、类外顶层 :91 一律拒收",
+    "file": "impactzt.php",
+    "find": "class impztStoryModel",
+    "request": "impact",
+    "params": {
+      "table": "impztstory",
+      "column": "impzt_title"
+    },
+    "expect": {
+      "contains": [
+        "site write impactzt.php:50 form=literal",
+        "site projection impactzt.php:40 form=proj"
+      ],
+      "notContains": [
+        "impactzt.php:57",
+        "impactzt.php:63",
+        "impactzt.php:72",
+        "impactzt.php:79",
+        "impactzt.php:85",
+        "impactzt.php:91"
+      ]
+    }
+  },
+  {
+    "id": "impact-exit-zentao-prefixed-query-side",
+    "origin": "前缀未知的另一半纪律：查询方自带前缀（zt_impztstory）按 logical 后缀命中；出口侧回显仍是查询原样，绝不凭空造 zt_ 名。未知表 impzt_nosuch 归因 target-not-resolved，不退化成 no-match",
+    "file": "impactzt.php",
+    "find": "class impztStoryModel",
+    "request": "impact",
+    "params": {
+      "table": "zt_impztstory",
+      "column": "impzt_title"
+    },
+    "expect": {
+      "contains": [
+        "query=zt_impztstory/impzt_title",
+        "site predicate impactzt.php:28"
+      ]
+    }
+  }
+]
